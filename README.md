@@ -194,10 +194,6 @@ Table 6 of the manuscript:
 | ViT-B/16 | 0.9427 | 0.9595 | 0.9595 | 0.9024 | 0.9500 | 0.9653 | 0.9616 | 0.9191 |
 | TransMIL | 0.9642 | 0.9744 | 0.9628 | 0.9675 | 0.9694 | 0.9787 | 0.9693 | 0.9697 |
 
-TransMIL appears in the last row of Table 6; this repository holds neither a
-TransMIL result file nor its checkpoint, so that row cannot be reproduced from the
-archive.
-
 Each file in `results_new_splits_open_ZCH_test/` holds a single fold-0 record in
 the eight columns above. The 22-column layout of the earlier scripts, with its
 per-class F1, recall and specificity plus AUC, has been dropped so that the CSVs
