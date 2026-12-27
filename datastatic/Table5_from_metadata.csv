@@ -1,0 +1,10 @@
+﻿split,metric,repo_non-MN,repo_MN,repo_Total,manuscript_non-MN,manuscript_MN,manuscript_Total,overlap,verdict
+train,Image No.,2909,5157,8066,2909,5157,8066,0,一致
+train,Lesion No.,526,1406,1932,526,1406,1932,0,一致
+train,Patient No.,490,1201,1636,490,1201,1636,55,一致
+val,Image No.,686,1085,1771,686,1085,1771,0,一致
+val,Lesion No.,111,303,414,111,303,414,0,一致
+val,Patient No.,102,253,348,102,253,348,7,一致
+test,Image No.,674,1105,1779,674,1105,1779,0,一致
+test,Lesion No.,123,296,419,123,296,419,0,一致
+test,Patient No.,111,261,360,111,261,360,12,一致

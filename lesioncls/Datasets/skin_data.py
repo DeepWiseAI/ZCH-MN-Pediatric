@@ -42,7 +42,7 @@ class SkinDataset(Dataset):
         images = []
         for imgp in full_path:
             image = Image.open(imgp).convert('RGB')
-            maskpath = imgp.replace(self.root_path, self.seg_path)
+            maskpath = imgp.replace(self.root_path, self.seg_path).replace('.jpeg', '.png')
             mask = Image.open(maskpath).convert('L')
 
             image_np = np.array(image)
