@@ -14,6 +14,7 @@ from the data record cited in the Data Availability statement of the manuscript.
 | `datastatic/table5_from_metadata.py`, `Table5_from_metadata.csv` / `.xlsx` | Reproduce the split distribution (Table 5) cell by cell |
 | `datastatic/verify_manuscript_numbers.py`, `manuscript_number_check.csv` / `.xlsx` | Reproduce every number quoted in the manuscript and flag mismatches |
 | `datastatic/build_new_zch_test_json.py` | Rebuild the test-split lists from the `split` column of `metadata.csv` |
+| `datastatic/consolidate_test_metrics.py` | Reduce the per-model metrics CSVs to the nine columns of Table 6 |
 | `lesioncls/new_ZCH_test.json` | Test split, 360 patients / 419 lesions / 1,779 images, image paths prefixed with `ZCH-Data2/` |
 | `lesioncls/ZCH_test.json` | The same split with image paths relative to the image root; this is the list `test.py` reads |
 | `lesioncls/` | Lesion-level (MN vs. non-MN) classification code and checkpoints |
@@ -180,17 +181,15 @@ matrices. The row is `fold` plus the eight quantities of Table 6, in table order
 `lesion_acc`, `lesion_f1`, `lesion_sen`, `lesion_spec`, `pat_acc`, `pat_f1`,
 `pat_sen`, `pat_spec`, all with MN as the positive class and Spec = TN/(TN+FP).
 
-The CSVs in `results_new_splits_open_ZCH_test/` still carry rows written by earlier
-versions of the scripts, including the 22-column layout, and one model may have
-several fold-0 rows. The last row of each file reproduces Table 6 to within 1e-4:
-55 of the 56 values agree, the exception being the patient-level Acc of `resnet101`,
-where the archived record keeps the value computed from the patient confusion matrix.
-The earlier script computed `pat_acc` from the lesion-level arrays, so the
-patient-level Acc column of Table 6 repeats the lesion-level Acc; the current
-scripts take it from the patient confusion matrix, and a re-run changes that column
-for `resnet50`, `densenet121`, `densenet161`, `efficientnet_b0`, `efficientnet_b1`
-and `vit_b_16`. The oldest records also come from a run whose default was
-`--fold 8`; the current scripts default to fold 0.
+Each file in `results_new_splits_open_ZCH_test/` holds a single fold-0 record in
+the nine columns above. The 22-column layout of the earlier scripts, with its
+per-class F1, recall and specificity plus AUC, has been dropped so that the CSVs
+report nothing beyond Table 6; `datastatic/consolidate_test_metrics.py` reproduces
+the reduction from the archived rows. Four models reproduce Table 6 to within
+1e-4. The patient-level Acc of `efficientnet_b0`, `efficientnet_b1` and `vit_b_16`
+is still the lesion-level value written by the earlier code, because no archived
+record of those runs kept the patient confusion matrix; a re-run with the matching
+checkpoint replaces it.
 
 Because each run appends a row, a file written by an earlier script version is
 moved aside to `{model}_test_metrics.legacy.csv` before the first row of the

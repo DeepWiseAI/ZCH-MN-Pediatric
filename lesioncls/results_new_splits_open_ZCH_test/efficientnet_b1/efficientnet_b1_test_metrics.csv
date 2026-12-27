@@ -1,3 +1,2 @@
-fold,acc,lesion_f1_0,lesion_f1_1,lesion_f1_avg,lesion_recall_0,lesion_recall_1,lesion_recall_avg,lesion_specificity_0,lesion_specificity_1,lesion_specificity_avg,auc,pat_acc,pat_f1_0,pat_f1_1,pat_f1_avg,pat_recall_0,pat_recall_1,pat_recall_avg,pat_specificity_0,pat_specificity_1,pat_specificity_avg
-0,0.9212,0.8745,0.9426,0.9202,0.8333,0.9644,0.9212,0.8333,0.92,0.8767,0.9585,0.9306,0.8837,0.9505,0.9295,0.8407,0.9717,0.9306,0.8407,0.9314,0.886
+fold,lesion_acc,lesion_f1,lesion_sen,lesion_spec,pat_acc,pat_f1,pat_sen,pat_spec
 0,0.9523,0.9661,0.9628,0.9268,0.9523,0.975,0.9693,0.9495

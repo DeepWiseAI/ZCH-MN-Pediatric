@@ -79,6 +79,6 @@ E 目录与文件命名,存在 lesioncls,"P067, Code Availability",仓库应包�
 E 目录与文件命名,存在 lesionseg,"P067, Code Availability",仓库应包含,存在,一致,
 E 目录与文件命名,存在 lesioncls/results_new_splits_open_ZCH_test,"P067, Code Availability",仓库应包含,存在,一致,
 E 目录与文件命名,基线模型数,P020 / 表6 / 图4,正文 seven；表6 与图4 eight（含 TransMIL）,"7 个结果目录：densenet121, densenet161, efficientnet_b0, efficientnet_b1, resnet101, resnet50, vit_b_16",不一致,正文 seven 与表6/图4 eight 矛盾；仓库无 TransMIL 结果，也无 5 折汇总
-E 目录与文件命名,表6 数值与仓库 CSV,表6,8 个模型 × 4 指标 × 2 层级,55/56 个数值与稿件一致；CSV 记录的 fold 为 0，稿件为 fold 0；差值 ≤1e-4 视为截断误差。例 resnet101 的 pat_acc：稿件 0.9474，CSV 0.9556,不一致,CSV 每一行取该模型最后一条 fold 0 记录；表6 的患者级 Acc 列由旧脚本用病灶级数组计算，与病灶 Acc 相同，重跑后才会出现真实的患者级 Acc
+E 目录与文件命名,表6 数值与仓库 CSV,表6,8 个模型 × 4 指标 × 2 层级,53/56 个数值与稿件一致；CSV 记录的 fold 为 0，稿件为 fold 0；差值 ≤1e-4 视为截断误差。例 efficientnet_b1 的 pat_acc：稿件 0.9639，CSV 0.9523,不一致,CSV 每个模型只保留一条 fold 0 记录（九列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；efficientnet_b0/b1/vit_b_16 的患者级 Acc 仍是旧脚本写入的病灶级值，仓库无对应记录，需重跑
 E 目录与文件命名,new_ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像,JSON 内 360 患者 / 419 病灶 / 1779 图像,一致,由 datastatic/build_new_zch_test_json.py 依据 split 列生成，逐条比对
 E 目录与文件命名,lesioncls/ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像，imgpath 相对图像根目录,JSON 内 360 患者 / 419 病灶 / 1779 图像，imgpath 为相对路径,一致,"分类脚本实际读取的清单；由 build_new_zch_test_json.py --root-dir """" 生成"

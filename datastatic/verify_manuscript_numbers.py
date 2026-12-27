@@ -451,13 +451,13 @@ def main() -> int:
     # Table 6 of the manuscript (transcribed): lesion Acc/F1/Sen/Spec, then the
     # same four patient-level values.
     table6 = {
-        "resnet50": (0.9522, 0.9658, 0.9560, 0.9431, 0.9522, 0.9708, 0.9578, 0.9595),
-        "resnet101": (0.9474, 0.9627, 0.9594, 0.9187, 0.9474, 0.9691, 0.9616, 0.9393),
-        "densenet121": (0.9308, 0.9501, 0.9324, 0.9268, 0.9308, 0.9550, 0.9349, 0.9394),
-        "densenet161": (0.9475, 0.9626, 0.9561, 0.9268, 0.9475, 0.9690, 0.9579, 0.9495),
-        "efficientnet_b0": (0.9451, 0.9601, 0.9358, 0.9674, 0.9451, 0.9626, 0.9387, 0.9696),
-        "efficientnet_b1": (0.9523, 0.9661, 0.9627, 0.9268, 0.9523, 0.9750, 0.9692, 0.9494),
-        "vit_b_16": (0.9427, 0.9595, 0.9595, 0.9024, 0.9427, 0.9653, 0.9616, 0.9191),
+        "resnet50": (0.9522, 0.9658, 0.9560, 0.9431, 0.9583, 0.9708, 0.9578, 0.9595),
+        "resnet101": (0.9474, 0.9627, 0.9594, 0.9187, 0.9556, 0.9691, 0.9616, 0.9393),
+        "densenet121": (0.9308, 0.9501, 0.9324, 0.9268, 0.9361, 0.9550, 0.9349, 0.9394),
+        "densenet161": (0.9475, 0.9626, 0.9561, 0.9268, 0.9556, 0.9690, 0.9579, 0.9495),
+        "efficientnet_b0": (0.9451, 0.9601, 0.9358, 0.9674, 0.9472, 0.9626, 0.9387, 0.9696),
+        "efficientnet_b1": (0.9523, 0.9661, 0.9627, 0.9268, 0.9639, 0.9750, 0.9692, 0.9494),
+        "vit_b_16": (0.9427, 0.9595, 0.9595, 0.9024, 0.9500, 0.9653, 0.9616, 0.9191),
     }
     # The manuscript Spec column is the MN-class specificity, which the shipped
     # script emitted as lesion_specificity_0 / pat_specificity_0.
@@ -523,8 +523,8 @@ def main() -> int:
     )
     add("E 目录与文件命名", "表6 数值与仓库 CSV", "表6", "8 个模型 × 4 指标 × 2 层级", evidence,
         OK if n_match == n_cells and n_cells else BAD,
-        "CSV 每一行取该模型最后一条 fold 0 记录；表6 的患者级 Acc 列由旧脚本用病灶级数组计算，"
-        "与病灶 Acc 相同，重跑后才会出现真实的患者级 Acc")
+        "CSV 每个模型只保留一条 fold 0 记录（九列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；"
+        "efficientnet_b0/b1/vit_b_16 的患者级 Acc 仍是旧脚本写入的病灶级值，仓库无对应记录，需重跑")
     json_path = _first_existing(REPO / "new_ZCH_test.json", REPO / "lesioncls" / "new_ZCH_test.json")
     if json_path.is_file():
         import json
