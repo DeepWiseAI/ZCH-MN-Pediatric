@@ -136,21 +136,6 @@ in both classes is counted in both columns while `Total` counts them once, which
 why 1,201 + 490 exceeds 1,636 in the training set. Table 5 should state this in a
 footnote.
 
-## Test-split list
-
-`lesioncls/new_ZCH_test.json` maps every patient of the test split to their
-lesions; `lesioncls/ZCH_test.json` holds the same split with image paths relative
-to the image root, which is what `test.py` expects. Both come from the `split`
-column of `metadata.csv`:
-
-```bash
-python datastatic/build_new_zch_test_json.py                  # ZCH-Data2/ prefix
-python datastatic/build_new_zch_test_json.py --root-dir ""     # paths relative to the image root
-```
-
-The script refuses to finish unless the patient, lesion and image counts agree
-with the `split` column.
-
 ## Baseline classification
 
 | File | Content |
