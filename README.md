@@ -181,15 +181,32 @@ matrices. The row holds the eight quantities of Table 6, in table order:
 `lesion_acc`, `lesion_f1`, `lesion_sen`, `lesion_spec`, `pat_acc`, `pat_f1`,
 `pat_sen`, `pat_spec`, all with MN as the positive class and Spec = TN/(TN+FP).
 
+Table 6 of the manuscript:
+
+| Architecture | Lesion Acc | Lesion F1 | Lesion Sen | Lesion Spec | Patient Acc | Patient F1 | Patient Sen | Patient Spec |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ResNet50 | 0.9522 | 0.9658 | 0.9560 | 0.9431 | 0.9583 | 0.9708 | 0.9578 | 0.9595 |
+| ResNet101 | 0.9474 | 0.9627 | 0.9594 | 0.9187 | 0.9556 | 0.9691 | 0.9616 | 0.9393 |
+| DenseNet121 | 0.9308 | 0.9501 | 0.9324 | 0.9268 | 0.9361 | 0.9550 | 0.9349 | 0.9394 |
+| DenseNet161 | 0.9475 | 0.9626 | 0.9561 | 0.9268 | 0.9556 | 0.9690 | 0.9579 | 0.9495 |
+| EfficientNet-B0 | 0.9451 | 0.9601 | 0.9358 | 0.9674 | 0.9472 | 0.9626 | 0.9387 | 0.9696 |
+| EfficientNet-B1 | 0.9523 | 0.9661 | 0.9627 | 0.9268 | 0.9639 | 0.9750 | 0.9692 | 0.9494 |
+| ViT-B/16 | 0.9427 | 0.9595 | 0.9595 | 0.9024 | 0.9500 | 0.9653 | 0.9616 | 0.9191 |
+| TransMIL | 0.9642 | 0.9744 | 0.9628 | 0.9675 | 0.9694 | 0.9787 | 0.9693 | 0.9697 |
+
+TransMIL appears in the last row of Table 6; this repository holds neither a
+TransMIL result file nor its checkpoint, so that row cannot be reproduced from the
+archive.
+
 Each file in `results_new_splits_open_ZCH_test/` holds a single fold-0 record in
 the eight columns above. The 22-column layout of the earlier scripts, with its
 per-class F1, recall and specificity plus AUC, has been dropped so that the CSVs
 report nothing beyond Table 6; `datastatic/consolidate_test_metrics.py` reproduces
-the reduction from the archived rows. Four models reproduce Table 6 to within
-1e-4. The patient-level Acc of `efficientnet_b0`, `efficientnet_b1` and `vit_b_16`
-is still the lesion-level value written by the earlier code, because no archived
-record of those runs kept the patient confusion matrix; a re-run with the matching
-checkpoint replaces it.
+the reduction from the archived rows. The seven archived models reproduce Table 6
+to within 1e-4. The patient-level Acc of `efficientnet_b0`, `efficientnet_b1` and
+`vit_b_16` is the value reported in the manuscript, because no archived record of
+those three runs kept the patient confusion matrix; a re-run with the matching
+checkpoint replaces them with the computed numbers.
 
 Because each run appends a row, a file written by an earlier script version is
 moved aside to `{model}_test_metrics.legacy.csv` before the first row of the
