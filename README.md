@@ -22,33 +22,69 @@ from the data record cited in the Data Availability statement of the manuscript.
 
 ## metadata.csv
 
-One row per dermoscopic image: 11,616 rows, 10 columns, no missing values.
+`metadata.csv` provides standardized annotations for each dermoscopic image:
+patient-level attributes (sex and age), lesion-level information (anatomical site
+and clinical diagnosis), a binary target label, and the assigned partition. It has
+one row per image, 11,616 rows in 10 columns, with no missing values. Table 4 of
+the manuscript summarizes the fields:
 
-| Column | Values |
-| --- | --- |
-| `patient_id` | `ZCH0001`-`ZCH2344` |
-| `lesion_id` | `ID0001`-`ID2765`, global and unique per lesion |
-| `image_name` | 5-digit file name, e.g. `02141.jpeg` |
-| `sex` | `male`, `female` |
-| `age` | years, 0-17 |
-| `anatom_site_general` | `scalp`, `face/neck`, `torso`, `upper extremity`, `lower extremity`, `oral/genital`, `palms/soles` |
-| `diagnosis` | `Nevi`, `NMN`, `NS`, `BN`, `Other-MN`, `CALM`, `NO`, `PS`, `Fre`, `Other-non-MN` |
-| `mn_nmn` | `MN`, `non-MN` |
-| `target` | 1 = MN, 0 = non-MN |
-| `split` | `train`, `val`, `test` |
+| Metadata Field | Values | Description |
+| --- | --- | --- |
+| `patient_id` | e.g. `ZCH0001` | De-identified patient identifier (anonymized). Note: Individual patients may have multiple lesions. |
+| `lesion_id` | e.g. `ID0001` | Unique identifier for each lesion. Note: Multiple images may be captured per lesion. |
+| `image_name` | e.g. `02141.jpeg` | Unique filename assigned to each dermoscopic image (anonymized). |
+| `sex` | `male`, `female` | Patient sex. |
+| `age` | integer, 0-17 | Patient age at capture time. |
+| `anatom_site_general` | `scalp`, `face/neck`, `torso`, `upper extremity`, `lower extremity`, `oral/genital`, `palms/soles` | Lesion location, anatomical site. |
+| `diagnosis` | `Nevi`, `NMN`, `NS`, `BN`, `Other-MN`, `CALM`, `NO`, `PS`, `Fre`, `Other-non-MN` | Expert-assigned diagnosis. |
+| `mn_nmn` | `MN`, `non-MN` | Binary label used for classification. |
+| `target` | `1`, `0` | Numeric encoding of `mn_nmn` (MN = 1). |
+| `split` | `train`, `val`, `test` | Data split used for the baseline experiments. |
 
 The split is assigned per patient: a lesion and all of its images stay in one
 subset and no patient appears in two subsets.
 
-The cohort comprises 2,344 patients (1,220 male, 1,124 female; mean age 4.96 +/-
-3.67 years, median 5, range 0-17).
+### Anatomical sites (`anatom_site_general`)
+
+The seven regions and their sub-body areas follow Table 1 of the manuscript.
+
+| Lesion location | Sub body part |
+| --- | --- |
+| `scalp` | Scalp |
+| `face/neck` | Middle of the face, forehead, cheeks, jawline, in front of the ears, and auricle, excluding the conjunctiva and lip mucosa. Front neck and back. |
+| `torso` | Shoulders, back, chest, and abdomen, excluding external genitalia and perineum. |
+| `upper extremity` | Upper extremity, excluding palms. |
+| `lower extremity` | Lower extremity, excluding toes |
+| `oral/genital` | Mucosal Areas. |
+| `palms/soles` | Palms of the hands and soles of the feet. |
+
+### Diagnostic categories (`diagnosis`)
+
+The ten categories, their full names and their abbreviations follow Table 2 of
+the manuscript. `mn_nmn` groups the first five as MN and the last five as non-MN.
+
+| Full name | Abbreviation | Class |
+| --- | --- | --- |
+| Nevi | `Nevi` | MN |
+| Nail Matrix Nevus | `NMN` | MN |
+| Nevus Spilus | `NS` | MN |
+| Blue Nevus | `BN` | MN |
+| Other Melanocytic Nevus | `Other-MN` | MN |
+| Café-au-lait Macules | `CALM` | non-MN |
+| Nevus of Ota | `NO` | non-MN |
+| Pigmentation Spots | `PS` | non-MN |
+| Freckles | `Fre` | non-MN |
+| Other Non-Melanocytic Nevus | `Other-non-MN` | non-MN |
+
+`Nevi` serves both as the category name and as the abbreviation of the nevi
+subtype in Table 2.
 
 ## Reproducibility checklist
 
 | Item | Value | Reproduced by |
 | --- | --- | --- |
 | Images | 11,616 | row count of `metadata.csv`, `table3_from_metadata.py` |
-| Lesions | 2,765 (2,005 MN, 760 non-MN) | `table3_from_metadata.py`, `table5_from_metadata.py` |
+| Lesions | 2,765 | `table3_from_metadata.py`, `table5_from_metadata.py` |
 | Patients | 2,344 | `table3_from_metadata.py` |
 | Diagnostic categories | 10: `Nevi`, `NMN`, `NS`, `BN`, `Other-MN`, `CALM`, `NO`, `PS`, `Fre`, `Other-non-MN` | `diagnosis` column of `metadata.csv` |
 | Split sizes, images / lesions / patients | train 8,066 / 1,932 / 1,636; val 1,771 / 414 / 348; test 1,779 / 419 / 360 | `table5_from_metadata.py` |
@@ -85,11 +121,12 @@ Other information
 
 Three conventions of the table are easy to misread and are stated in the script
 docstring as well. The `Patient`, `Male` and `Female` rows count patient-diagnosis
-records rather than patients (2,437 records for 2,344 patients, because 81 children
-have lesions in two diagnostic categories) and use 2,437 / 1,273 / 1,164 as
-denominators. Site percentages are computed within each category, so they sum to
-100% down a column. The `Age` row reports the mean age of the patient-diagnosis
-records, except `Total`, which is the mean age of the 2,344 patients.
+records rather than patients: a child with lesions in two diagnostic categories is
+counted in both, which is why 2,437 exceeds 2,344, and these rows use 2,437 /
+1,273 / 1,164 as denominators. Site percentages are computed within each category,
+so they sum to 100% down a column. The `Age` row reports the mean age of the
+patient-diagnosis records, except `Total`, which is the mean age of the 2,344
+patients.
 
 ## Reproducing Table 5
 
@@ -107,10 +144,10 @@ cell disagrees with the manuscript. All 27 cells match.
 | Lesion No. | 526 / 1,406 / 1,932 | 111 / 303 / 414 | 123 / 296 / 419 |
 | Patient No. | 490 / 1,201 / 1,636 | 102 / 253 / 348 | 111 / 261 / 360 |
 
-The non-MN and MN patient columns are not mutually exclusive: 55 children in the
-training split, 7 in validation and 12 in test have lesions in both classes, so
-they are counted in both columns while `Total` counts them once (1,201 + 490 =
-1,691 against 1,636). Table 5 should state this in a footnote.
+The non-MN and MN patient columns are not mutually exclusive: a child with lesions
+in both classes is counted in both columns while `Total` counts them once, which is
+why 1,201 + 490 exceeds 1,636 in the training set. Table 5 should state this in a
+footnote.
 
 ## Manuscript number checklist
 
@@ -157,7 +194,10 @@ with the `split` column.
 | `results_new_splits_open_ZCH_test/` | Metrics and confusion matrices |
 
 Every command runs from `lesioncls/`. Images are cropped to the bounding box of
-the lesion mask, resized to 224 x 224 and normalised with ImageNet statistics. The
+the lesion mask and resized to 224 x 224. The shipped script normalises with the
+ImageNet constants (0.485/0.456/0.406 and 0.229/0.224/0.225); the manuscript
+describes statistics computed from the training set, so one of the two has to be
+updated. The
 seven backbones average the images of a lesion before the forward pass; TransMIL
 keeps them as a bag of instances. Patient-level metrics follow the manuscript rule:
 a patient is MN when at least one lesion is predicted MN.
