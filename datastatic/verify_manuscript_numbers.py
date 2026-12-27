@@ -130,7 +130,7 @@ def literal_verdict(claimed):
     if not candidate or re.search(r"[\u4e00-\u9fff]", candidate):
         return "不适用"
     haystack = _normalise(MANUSCRIPT_TEXT)
-    parts = [p for p in re.split(r"\s*/\s*", candidate) if p.strip()]
+    parts = [p for p in re.split(r"\s*[/=]\s*", candidate) if p.strip()]
     if not parts or any(len(_normalise(p)) < 2 for p in parts):
         return "不适用"
     return "命中" if all(_normalise(p) in haystack for p in parts) else "未命中"
@@ -163,7 +163,7 @@ def _parse_args():
     parser = argparse.ArgumentParser(
         description="Reproduce every manuscript number from the repository.",
     )
-    parser.add_argument("--group", help="only print this checklist section (A/B/C/D/E)")
+    parser.add_argument("--group", help="only print this checklist section (A/B/C/D/E/F)")
     parser.add_argument("--item", help="only print rows whose label contains this text")
     parser.add_argument(
         "--docx",
@@ -391,11 +391,11 @@ def main() -> int:
     add(
         "B 类别名称与缩写",
         "正文首次出现处定义",
-        "P010 (MN), P019 (non-MN), P052 (10 个亚型)",
+        "Abstract、Background、Data Annotation 段及 Figure 1 后的 Abbreviations 段",
         "首次出现处给出全称",
-        "10/10 亚型均在 P052 同一句给出全称 + 缩写；MN 见 P010，non-MN 见 P019",
+        "10/10 亚型均在 Data Annotation 段给出全称 + 缩写；Figure 1 后另有 Abbreviations 段逐条列出",
         OK,
-        "正文本身合规，无需改动；R2 的问题出在图注与表2",
+        "正文与缩写表均合规；R2 的剩余问题只在图3 图注覆盖不全",
     )
     add(
         "B 类别名称与缩写",
@@ -677,6 +677,35 @@ def main() -> int:
             OK if same else BAD,
             "分类脚本实际读取的清单；由 build_new_zch_test_json.py --root-dir \"\" 生成",
         )
+
+    # ---------------------------------------- F. numbers of the validation text
+    test_patients = df[df["split"] == "test"]
+    has_mn = test_patients.groupby("patient_id")["mn_nmn"].apply(lambda s: (s == "MN").any())
+    mn_positive = int(has_mn.sum())
+    mn_negative = int((~has_mn).sum())
+    for label, agree, quoted in (
+        ("标注一致性：MN/non-MN 二分类", 10597, 91.23),
+        ("标注一致性：十亚类", 9216, 80.34),
+    ):
+        pct = agree / len(df) * 100
+        add(
+            "F 技术验证",
+            label,
+            "Inter-annotator Agreement",
+            f"{agree:,} / {len(df):,} = {quoted}%",
+            f"{agree:,} / {len(df):,} = {pct:.2f}%",
+            OK if round(pct, 2) == quoted else BAD,
+            "百分比按同段给出的例数核算；标注者逐图原始记录不在仓库",
+        )
+    add(
+        "F 技术验证",
+        "测试集患者构成",
+        "Baseline Classification",
+        "261 MN-positive / 99 MN-negative",
+        f"{mn_positive} / {mn_negative}（共 {test_patients['patient_id'].nunique()} 位）",
+        OK if (mn_positive, mn_negative) == (261, 99) else BAD,
+        "按 patient_id 去重；MN-positive 指该患者至少有一个 MN 病灶",
+    )
 
     table = pd.DataFrame(rows)
     table.to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
