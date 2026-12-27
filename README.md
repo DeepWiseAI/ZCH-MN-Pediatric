@@ -161,11 +161,6 @@ the checkpoint, so `weights=None` is used when the model is built.
 which may hold the backbone and the TransMIL weights in one file) and stops if the
 file is missing. Both scripts take the interpreter from `$PY` (default `python`).
 
-`ckpts_new_splites/` ships `resnet50`, `densenet121`, `efficientnet_b0` and
-`efficientnet_b1`. The `resnet101`, `densenet161` and `vit_b_16` checkpoints are not
-included because of their size, and no TransMIL checkpoint is available yet, so the
-manuscript result of a model cannot be re-created without the matching file.
-
 Each run appends one row to `{model}_test_metrics.csv` and writes the two confusion
 matrices. The row holds the eight quantities of Table 6, in table order:
 `lesion_acc`, `lesion_f1`, `lesion_sen`, `lesion_spec`, `pat_acc`, `pat_f1`,
