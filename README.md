@@ -147,14 +147,6 @@ footnote.
 | `ckpts_new_splites/` | `{model}_best.pth` checkpoints |
 | `results_new_splits_open_ZCH_test/` | Metrics and confusion matrices |
 
-Every command runs from `lesioncls/`. Images are cropped to the bounding box of
-the lesion mask and resized to 224 x 224. The shipped script normalises with the
-ImageNet constants (0.485/0.456/0.406 and 0.229/0.224/0.225); the manuscript
-describes statistics computed from the training set, so one of the two has to be
-updated. The
-seven backbones average the images of a lesion before the forward pass; TransMIL
-keeps them as a bag of instances. Patient-level metrics follow the manuscript rule:
-a patient is MN when at least one lesion is predicted MN.
 
 ```bash
 bash run_test.sh              # seven backbones, fold 0
