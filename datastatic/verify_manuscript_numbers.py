@@ -483,11 +483,12 @@ def main() -> int:
         "mn_nmn": "mn_nmn",
         "target": "target",
         "split": "split",
+        "magnification": "magnification",
     }
     for display, column in field_map.items():
         add("D 元数据字段名", f"表4 {display}", "表4 T3", display, column, OK if column in df.columns else BAD, "表4 字面字段名与 metadata.csv 一致")
-    add("D 元数据字段名", "字段数", "表4 现列 10 个字段", "10（Table 4）", f"metadata.csv {len(df.columns)} 列", OK if len(df.columns) == 10 else TODO, "metadata.csv 新增 magnification 列，Table 4 需同步增加一行")
-    add("D 元数据字段名", "字段名字面值", "表4", "10 个 snake_case 字段名（Table 4）", ", ".join(df.columns), OK if len(df.columns) == 10 else TODO, "metadata.csv 现为 11 列，Table 4 尚未列出 magnification")
+    add("D 元数据字段名", "字段数", "表4", "11", f"metadata.csv {len(df.columns)} 列", OK if len(df.columns) == 11 else BAD)
+    add("D 元数据字段名", "字段名字面值", "表4", "11 个 snake_case 字段名", ", ".join(df.columns), OK if len(df.columns) == 11 else BAD)
     add("D 元数据字段名", "缺失值", "P068（standardized annotations）", "无缺失", f"{int(df.isna().sum().sum())} 个缺失值", OK if not df.isna().any().any() else BAD)
     add("D 元数据字段名", "target 编码", "表4 target 行", "MN = 1（numeric encoding of mn_nmn）", "1 = MN、0 = non-MN（与 mn_nmn 完全一致）" if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else "存在不一致", OK if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else BAD)
     add("D 元数据字段名", "sex 取值", "表4 Sex", "male / female", ", ".join(sorted(df["sex"].unique())), OK)
