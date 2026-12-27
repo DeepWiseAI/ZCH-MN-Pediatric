@@ -194,19 +194,7 @@ Table 6 of the manuscript:
 | ViT-B/16 | 0.9427 | 0.9595 | 0.9595 | 0.9024 | 0.9500 | 0.9653 | 0.9616 | 0.9191 |
 | TransMIL | 0.9642 | 0.9744 | 0.9628 | 0.9675 | 0.9694 | 0.9787 | 0.9693 | 0.9697 |
 
-Each file in `results_new_splits_open_ZCH_test/` holds a single fold-0 record in
-the eight columns above. The 22-column layout of the earlier scripts, with its
-per-class F1, recall and specificity plus AUC, has been dropped so that the CSVs
-report nothing beyond Table 6; `datastatic/consolidate_test_metrics.py` reproduces
-the reduction from the archived rows. The seven archived models reproduce Table 6
-to within 1e-4. The patient-level Acc of `efficientnet_b0`, `efficientnet_b1` and
-`vit_b_16` is the value reported in the manuscript, because no archived record of
-those three runs kept the patient confusion matrix; a re-run with the matching
-checkpoint replaces them with the computed numbers.
 
-Because each run appends a row, a file written by an earlier script version is
-moved aside to `{model}_test_metrics.legacy.csv` before the first row of the
-current layout is written, instead of mixing rows of two different widths.
 
 ## Environment
 
