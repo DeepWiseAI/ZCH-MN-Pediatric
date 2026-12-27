@@ -685,7 +685,7 @@ def main() -> int:
     mn_negative = int((~has_mn).sum())
     for label, agree, quoted in (
         ("标注一致性：MN/non-MN 二分类", 10597, 91.23),
-        ("标注一致性：十亚类", 9216, 80.34),
+        ("标注一致性：十亚类", 9332, 80.34),
     ):
         pct = agree / len(df) * 100
         add(

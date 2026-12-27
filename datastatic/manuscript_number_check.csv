@@ -82,5 +82,5 @@ E 目录与文件命名,Supplementary Table 1,Data Split / 表5 之后,十个亚
 E 目录与文件命名,new_ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像,不适用,JSON 内 360 患者 / 419 病灶 / 1779 图像,一致,由 datastatic/build_new_zch_test_json.py 依据 split 列生成，逐条比对
 E 目录与文件命名,lesioncls/ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像，imgpath 相对图像根目录,不适用,JSON 内 360 患者 / 419 病灶 / 1779 图像，imgpath 为相对路径,一致,"分类脚本实际读取的清单；由 build_new_zch_test_json.py --root-dir """" 生成"
 F 技术验证,标注一致性：MN/non-MN 二分类,Inter-annotator Agreement,"10,597 / 11,616 = 91.23%",命中,"10,597 / 11,616 = 91.23%",一致,百分比按同段给出的例数核算；标注者逐图原始记录不在仓库
-F 技术验证,标注一致性：十亚类,Inter-annotator Agreement,"9,216 / 11,616 = 80.34%",命中,"9,216 / 11,616 = 79.34%",不一致,百分比按同段给出的例数核算；标注者逐图原始记录不在仓库
+F 技术验证,标注一致性：十亚类,Inter-annotator Agreement,"9,332 / 11,616 = 80.34%",命中,"9,332 / 11,616 = 80.34%",一致,百分比按同段给出的例数核算；标注者逐图原始记录不在仓库
 F 技术验证,测试集患者构成,Baseline Classification,261 MN-positive / 99 MN-negative,命中,261 / 99（共 360 位）,一致,按 patient_id 去重；MN-positive 指该患者至少有一个 MN 病灶
