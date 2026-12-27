@@ -477,9 +477,14 @@ def main() -> int:
         header = rows[0].split(",")
         for line in reversed(rows[1:]):
             fields = line.split(",")
-            if len(fields) != len(header) and len(fields) != 9:
+            if len(fields) == 8:
+                keys = TABLE6_COLUMNS
+            elif len(fields) == 9:
+                keys = ["fold"] + TABLE6_COLUMNS
+            elif len(fields) == len(header):
+                keys = header
+            else:
                 continue
-            keys = ["fold"] + TABLE6_COLUMNS if len(fields) == 9 and len(header) != 9 else header
             record = dict(zip(keys, fields))
             if "lesion_acc" not in record and "acc" in record:
                 record = {
@@ -500,13 +505,11 @@ def main() -> int:
 
     n_cells = n_match = 0
     worst = None
-    folds = set()
     for model, quoted in table6.items():
         metrics = RESULTS_DIR / model / f"{model}_test_metrics.csv"
         record = read_metrics_row(metrics) if metrics.is_file() else None
         if record is None:
             continue
-        folds.add(record["fold"])
         for reference, column in zip(quoted, TABLE6_COLUMNS):
             n_cells += 1
             value = float(record[column])
@@ -517,13 +520,13 @@ def main() -> int:
             elif worst is None or delta > worst[0]:
                 worst = (delta, model, column, reference, value)
     evidence = (
-        f"{n_match}/{n_cells} 个数值与稿件一致；CSV 记录的 fold 为 {', '.join(sorted(folds))}，"
-        f"稿件为 fold 0；差值 ≤1e-4 视为截断误差。例 {worst[1]} 的 {worst[2]}：稿件 {worst[3]:.4f}，CSV {worst[4]:.4f}"
+        f"{n_match}/{n_cells} 个数值与稿件一致；差值 ≤1e-4 视为截断误差。"
+        f"例 {worst[1]} 的 {worst[2]}：稿件 {worst[3]:.4f}，CSV {worst[4]:.4f}"
         if worst else f"{n_match}/{n_cells} 个数值与稿件一致"
     )
     add("E 目录与文件命名", "表6 数值与仓库 CSV", "表6", "8 个模型 × 4 指标 × 2 层级", evidence,
         OK if n_match == n_cells and n_cells else BAD,
-        "CSV 每个模型只保留一条 fold 0 记录（九列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；"
+        "CSV 每个模型只保留一条 fold 0 记录（八列，无 fold 列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；"
         "efficientnet_b0/b1/vit_b_16 的患者级 Acc 仍是旧脚本写入的病灶级值，仓库无对应记录，需重跑")
     json_path = _first_existing(REPO / "new_ZCH_test.json", REPO / "lesioncls" / "new_ZCH_test.json")
     if json_path.is_file():

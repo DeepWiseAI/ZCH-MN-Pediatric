@@ -1,2 +1,2 @@
-fold,lesion_acc,lesion_f1,lesion_sen,lesion_spec,pat_acc,pat_f1,pat_sen,pat_spec
-0,0.9475,0.9626,0.9561,0.9268,0.9556,0.969,0.9579,0.9495
+lesion_acc,lesion_f1,lesion_sen,lesion_spec,pat_acc,pat_f1,pat_sen,pat_spec
+0.9475,0.9626,0.9561,0.9268,0.9556,0.969,0.9579,0.9495

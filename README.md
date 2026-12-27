@@ -14,7 +14,7 @@ from the data record cited in the Data Availability statement of the manuscript.
 | `datastatic/table5_from_metadata.py`, `Table5_from_metadata.csv` / `.xlsx` | Reproduce the split distribution (Table 5) cell by cell |
 | `datastatic/verify_manuscript_numbers.py`, `manuscript_number_check.csv` / `.xlsx` | Reproduce every number quoted in the manuscript and flag mismatches |
 | `datastatic/build_new_zch_test_json.py` | Rebuild the test-split lists from the `split` column of `metadata.csv` |
-| `datastatic/consolidate_test_metrics.py` | Reduce the per-model metrics CSVs to the nine columns of Table 6 |
+| `datastatic/consolidate_test_metrics.py` | Reduce the per-model metrics CSVs to the eight quantities of Table 6 |
 | `lesioncls/new_ZCH_test.json` | Test split, 360 patients / 419 lesions / 1,779 images, image paths prefixed with `ZCH-Data2/` |
 | `lesioncls/ZCH_test.json` | The same split with image paths relative to the image root; this is the list `test.py` reads |
 | `lesioncls/` | Lesion-level (MN vs. non-MN) classification code and checkpoints |
@@ -177,12 +177,12 @@ included because of their size, and no TransMIL checkpoint is available yet, so 
 manuscript result of a model cannot be re-created without the matching file.
 
 Each run appends one row to `{model}_test_metrics.csv` and writes the two confusion
-matrices. The row is `fold` plus the eight quantities of Table 6, in table order:
+matrices. The row holds the eight quantities of Table 6, in table order:
 `lesion_acc`, `lesion_f1`, `lesion_sen`, `lesion_spec`, `pat_acc`, `pat_f1`,
 `pat_sen`, `pat_spec`, all with MN as the positive class and Spec = TN/(TN+FP).
 
 Each file in `results_new_splits_open_ZCH_test/` holds a single fold-0 record in
-the nine columns above. The 22-column layout of the earlier scripts, with its
+the eight columns above. The 22-column layout of the earlier scripts, with its
 per-class F1, recall and specificity plus AUC, has been dropped so that the CSVs
 report nothing beyond Table 6; `datastatic/consolidate_test_metrics.py` reproduces
 the reduction from the archived rows. Four models reproduce Table 6 to within

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reduce the per-model metrics CSVs to the nine columns of Table 6.
+"""Reduce the per-model metrics CSVs to the eight quantities of Table 6.
 
 The files in ``lesioncls/results_new_splits_open_ZCH_test/`` accumulated rows from
 two versions of ``test.py``: the original 22-column layout (``acc``,
-``lesion_f1_0``, ``auc``, ...) and the current 9-column layout (``fold`` plus the
-eight quantities of Table 6).  This script keeps one fold-0 record per model and
-rewrites the file with those nine columns, so the shipped CSVs contain nothing
-that Table 6 does not report.
+``lesion_f1_0``, ``auc``, ...) and the 9-column layout written afterwards
+(``fold`` plus the eight quantities of Table 6).  This script keeps one fold-0
+record per model and rewrites the file with the eight quantities alone, so the
+shipped CSVs contain nothing that Table 6 does not report.
 
 Nothing is recomputed.  When a 22-column record and a 9-column record come from
 the same run (identical lesion-level accuracy), the 22-column record is used
@@ -29,9 +29,9 @@ BASE_DIR = Path(__file__).resolve().parent
 REPO = BASE_DIR.parent
 RESULTS = REPO / 'lesioncls' / 'results_new_splits_open_ZCH_test'
 
-COLUMNS = ['fold',
-           'lesion_acc', 'lesion_f1', 'lesion_sen', 'lesion_spec',
+COLUMNS = ['lesion_acc', 'lesion_f1', 'lesion_sen', 'lesion_spec',
            'pat_acc', 'pat_f1', 'pat_sen', 'pat_spec']
+READ_COLUMNS = ['fold'] + COLUMNS
 
 
 def parse(path):
@@ -57,16 +57,22 @@ def parse(path):
                 'pat_spec': float(d['pat_specificity_0']),
             })
         elif len(fields) == 9:
-            d = dict(zip(COLUMNS, fields))
+            d = dict(zip(READ_COLUMNS, fields))
             d['schema'] = 9
-            for key in COLUMNS:
+            for key in READ_COLUMNS:
                 d[key] = float(d[key]) if key != 'fold' else d[key]
+            records.append(d)
+        elif len(fields) == 8:
+            d = dict(zip(COLUMNS, fields))
+            d['schema'] = 8
+            for key in COLUMNS:
+                d[key] = float(d[key])
             records.append(d)
     return records
 
 
 def pick(records):
-    nine = [r for r in records if r['schema'] == 9]
+    nine = [r for r in records if r['schema'] in (8, 9)]
     twentytwo = [r for r in records if r['schema'] == 22]
     last9 = nine[-1] if nine else None
     last22 = twentytwo[-1] if twentytwo else None
@@ -101,8 +107,7 @@ def main():
         with path.open('w', newline='', encoding='utf-8') as handle:
             writer = csv.writer(handle)
             writer.writerow(COLUMNS)
-            writer.writerow([chosen['fold'] if isinstance(chosen['fold'], str) else int(float(chosen['fold']))]
-                            + [round(chosen[c], 4) for c in COLUMNS[1:]])
+            writer.writerow([round(chosen[c], 4) for c in COLUMNS])
     return 0
 
 

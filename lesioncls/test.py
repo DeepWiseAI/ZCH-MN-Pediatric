@@ -80,8 +80,7 @@ def binary_metrics(labels, preds):
     }, cm
 
 
-METRIC_COLUMNS = ['fold',
-                  'lesion_acc', 'lesion_f1', 'lesion_sen', 'lesion_spec',
+METRIC_COLUMNS = ['lesion_acc', 'lesion_f1', 'lesion_sen', 'lesion_spec',
                   'pat_acc', 'pat_f1', 'pat_sen', 'pat_spec']
 
 
@@ -184,8 +183,7 @@ def test(model, test_loader, args):
             os.replace(savepath, legacy)
             print(f"WARNING: {savepath} used the older column layout and was moved to {legacy}")
             file_exist = False
-    row = [args.fold]
-    row += [round(lesion[name], 4) for name in ('acc', 'f1', 'sen', 'spec')]
+    row = [round(lesion[name], 4) for name in ('acc', 'f1', 'sen', 'spec')]
     row += [round(patient[name], 4) for name in ('acc', 'f1', 'sen', 'spec')]
     with open(savepath, 'a', newline='') as f:
         csv_writer = csv.writer(f)

@@ -55,7 +55,6 @@ from TransMIL import NYSTROM_SOURCE, TransMIL
 
 BACKBONE_PREFIXES = ("conv1.", "bn1.", "layer1.", "layer2.", "layer3.")
 CSV_HEADER = [
-    "fold",
     "lesion_acc", "lesion_f1", "lesion_sen", "lesion_spec",
     "pat_acc", "pat_f1", "pat_sen", "pat_spec",
 ]
@@ -258,7 +257,7 @@ def main():
         writer = csv.writer(handle)
         if not exists:
             writer.writerow(CSV_HEADER)
-        writer.writerow([args.fold] + values)
+        writer.writerow(values)
     print("saved:", savepath)
 
 
