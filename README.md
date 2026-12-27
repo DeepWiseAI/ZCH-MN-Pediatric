@@ -77,8 +77,6 @@ the manuscript. `mn_nmn` groups the first five as MN and the last five as non-MN
 | Freckles | `Fre` | non-MN |
 | Other Non-Melanocytic Nevus | `Other-non-MN` | non-MN |
 
-`Nevi` serves both as the category name and as the abbreviation of the nevi
-subtype in Table 2.
 
 ## Reproducing Table 3
 
