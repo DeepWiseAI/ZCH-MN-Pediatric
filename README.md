@@ -79,19 +79,6 @@ the manuscript. `mn_nmn` groups the first five as MN and the last five as non-MN
 `Nevi` serves both as the category name and as the abbreviation of the nevi
 subtype in Table 2.
 
-## Reproducibility checklist
-
-| Item | Value | Reproduced by |
-| --- | --- | --- |
-| Images | 11,616 | row count of `metadata.csv`, `table3_from_metadata.py` |
-| Lesions | 2,765 | `table3_from_metadata.py`, `table5_from_metadata.py` |
-| Patients | 2,344 | `table3_from_metadata.py` |
-| Diagnostic categories | 10: `Nevi`, `NMN`, `NS`, `BN`, `Other-MN`, `CALM`, `NO`, `PS`, `Fre`, `Other-non-MN` | `diagnosis` column of `metadata.csv` |
-| Split sizes, images / lesions / patients | train 8,066 / 1,932 / 1,636; val 1,771 / 414 / 348; test 1,779 / 419 / 360 | `table5_from_metadata.py` |
-| Metadata fields | 10 columns, listed above | header of `metadata.csv` |
-| Directory layout | `metadata.csv`, `datastatic/`, `lesioncls/`, `lesioncls/results_new_splits_open_ZCH_test/`, `lesionseg/` | `verify_manuscript_numbers.py`, section E |
-| File naming | `patient_id` = `ZCH` + 4 digits, `lesion_id` = `ID` + 4 digits, `image_name` = 5 digits + `.jpeg`, one directory per patient id | `verify_manuscript_numbers.py`, section E |
-
 ## Reproducing Table 3
 
 ```bash
