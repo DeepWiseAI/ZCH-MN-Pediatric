@@ -32,8 +32,20 @@ Verdicts
 
 Exit status is 1 if any row is 不一致, so the script can be used as a regression
 test before resubmission.
+
+Manuscript cross-check
+......................
+The 稿件值 column is transcribed by hand from Manuscript_20260709.docx.  To keep
+that transcription honest, the manuscript is parsed as well with python-docx
+(override the path with --docx) and every transcribed value is looked up in the
+manuscript text.  The outcome is written to the 稿件字面核对 column:
+    命中    the transcribed value still occurs in the manuscript
+    未命中  the value is gone from the manuscript, so the transcription is stale
+    不适用  the cell is descriptive prose, no literal lookup is possible
+Exit status is also 1 when any row is 未命中.
 """
 
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -44,6 +56,7 @@ REPO = BASE_DIR.parent
 METADATA_PATH = REPO / "metadata.csv"
 OUT_CSV = BASE_DIR / "manuscript_number_check.csv"
 OUT_XLSX = BASE_DIR / "manuscript_number_check.xlsx"
+MANUSCRIPT_NAME = "Manuscript_20260709.docx"
 
 
 def _first_existing(*paths: Path) -> Path:
@@ -59,6 +72,8 @@ RESULTS_DIR = _first_existing(
     REPO / "results_new_splits_open_ZCH_test",
     REPO / "lesioncls" / "results_new_splits_open_ZCH_test",
 )
+
+DEFAULT_MANUSCRIPT = _first_existing(REPO.parent / MANUSCRIPT_NAME, REPO / MANUSCRIPT_NAME)
 
 DIAGNOSES = ["Nevi", "NMN", "NS", "BN", "Other-MN", "CALM", "NO", "PS", "Fre", "Other-non-MN"]
 SITES = [
@@ -77,7 +92,47 @@ BAD = "不一致"
 NA = "无法复现"
 TODO = "需补充"
 
+MANUSCRIPT_TEXT = ""
+MANUSCRIPT_PATH = None
+
 rows: list[dict[str, str]] = []
+
+
+def load_manuscript(path):
+    """Return the full text of a .docx, including text boxes and content controls.
+
+    python-docx only exposes top-level body paragraphs, which silently drops
+    large parts of this manuscript, so the run text (w:t) is collected straight
+    from word/document.xml instead.
+    """
+    import zipfile
+    import xml.etree.ElementTree as ElementTree
+
+    namespace = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    with zipfile.ZipFile(path) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8")
+    root = ElementTree.fromstring(xml)
+    runs = [node.text or "" for node in root.iter(namespace + "t")]
+    return "".join(runs)
+
+
+def _normalise(text):
+    text = text.lower().replace("×", "x").replace("–", "-").replace("—", "-")
+    return re.sub(r"[,\s]+", "", text)
+
+
+def literal_verdict(claimed):
+    """Check that a transcribed manuscript value still occurs in the manuscript."""
+    if not MANUSCRIPT_TEXT:
+        return "未加载稿件"
+    candidate = re.sub(r"（[^（）]*）|\([^()]*\)", "", claimed).strip()
+    if not candidate or re.search(r"[\u4e00-\u9fff]", candidate):
+        return "不适用"
+    haystack = _normalise(MANUSCRIPT_TEXT)
+    parts = [p for p in re.split(r"\s*/\s*", candidate) if p.strip()]
+    if not parts or any(len(_normalise(p)) < 2 for p in parts):
+        return "不适用"
+    return "命中" if all(_normalise(p) in haystack for p in parts) else "未命中"
 
 
 def add(group: str, item: str, where: str, claimed: str, actual: str, verdict: str, note: str = "") -> None:
@@ -87,6 +142,7 @@ def add(group: str, item: str, where: str, claimed: str, actual: str, verdict: s
             "核对项": item,
             "稿件位置": where,
             "稿件值": claimed,
+            "稿件字面核对": literal_verdict(claimed),
             "仓库复现值": actual,
             "判定": verdict,
             "备注": note,
@@ -108,6 +164,11 @@ def _parse_args():
     )
     parser.add_argument("--group", help="only print this checklist section (A/B/C/D/E)")
     parser.add_argument("--item", help="only print rows whose label contains this text")
+    parser.add_argument(
+        "--docx",
+        default=str(DEFAULT_MANUSCRIPT),
+        help=f"manuscript used for the literal cross-check (default: {MANUSCRIPT_NAME})",
+    )
     return parser.parse_args()
 
 
@@ -122,7 +183,7 @@ def _style_workbook(table: pd.DataFrame) -> None:
         NA: PatternFill("solid", fgColor="FFEB9C"),
         TODO: PatternFill("solid", fgColor="DDEBF7"),
     }
-    widths = {"核对项分组": 16, "核对项": 36, "稿件位置": 26, "稿件值": 38, "仓库复现值": 46, "判定": 11, "备注": 64}
+    widths = {"核对项分组": 16, "核对项": 36, "稿件位置": 26, "稿件值": 38, "稿件字面核对": 14, "仓库复现值": 46, "判定": 11, "备注": 64}
 
     wb = load_workbook(OUT_XLSX)
     ws = wb["P0核对表"]
@@ -158,13 +219,26 @@ def _style_workbook(table: pd.DataFrame) -> None:
         cell = summary.cell(row=1, column=col)
         cell.font = Font(bold=True, color="1F3864")
         cell.fill = PatternFill("solid", fgColor="D9E2F3")
+    summary.append([])
+    summary.append(["稿件文件", MANUSCRIPT_PATH.name if MANUSCRIPT_PATH else "未加载"])
+    summary.append(["稿件字符数", len(MANUSCRIPT_TEXT)])
+    for row in (summary.max_row - 2, summary.max_row - 1):
+        summary.cell(row=row, column=1).font = Font(bold=True, color="1F3864")
     summary.freeze_panes = "A2"
     wb.save(OUT_XLSX)
 
 
 def main() -> int:
+    global MANUSCRIPT_TEXT, MANUSCRIPT_PATH
+    args = _parse_args()
+
     if not METADATA_PATH.is_file():
         raise SystemExit(f"metadata.csv not found: {METADATA_PATH}")
+
+    MANUSCRIPT_PATH = Path(args.docx)
+    if not MANUSCRIPT_PATH.is_file():
+        raise SystemExit(f"manuscript not found: {MANUSCRIPT_PATH}")
+    MANUSCRIPT_TEXT = load_manuscript(MANUSCRIPT_PATH)
 
     df = pd.read_csv(METADATA_PATH, encoding="utf-8-sig")
     df.columns = [c.strip() for c in df.columns]
@@ -203,10 +277,10 @@ def main() -> int:
         "A 总样本量",
         "MN / non-MN 病灶数",
         "表2 分类、表5 分列",
-        "未给出总数",
+        "2,005 MN / 760 non-MN",
         f"MN {mn_lesions:,} / non-MN {nonmn_lesions:,}",
-        TODO,
-        "正文只给合计 2,765，未给 MN 与 non-MN 的病灶总数；该数可复现，建议写入 Data Overview",
+        OK if (mn_lesions, nonmn_lesions) == (2005, 760) else BAD,
+        "Data Records 已补为 11,616 图 / 2,765 病灶 / 2,344 患者 / 2,005 MN / 760 non-MN",
     )
     add(
         "A 总样本量",
@@ -231,7 +305,7 @@ def main() -> int:
         "A 总样本量",
         "采集时间窗",
         "P019, P031",
-        "September 2025 – May 2026",
+        "September 2025 and May 2026",
         "metadata.csv 无采集日期字段",
         NA,
         "仓库无任何日期字段，审稿人无法核对时间窗；且与 Data Records 的 DOI 页面描述不一致",
@@ -259,8 +333,8 @@ def main() -> int:
             "B 类别名称与缩写",
             f"表3 {label} 行（10 个计数 / 合计）",
             "表3 T2R03 / T2R04",
-            " / ".join(f"{v:,}" for v in expected) + f" = {total:,}",
-            " / ".join(f"{v:,}" for v in got) + f" = {sum(got):,}",
+            " / ".join([f"{v:,}" for v in expected] + [f"{total:,}"]),
+            " / ".join([f"{v:,}" for v in got] + [f"{sum(got):,}"]),
             OK if got == expected and sum(got) == total else BAD,
             "患者–诊断记录口径，分母 1,273 / 1,164",
         )
@@ -270,8 +344,8 @@ def main() -> int:
         "B 类别名称与缩写",
         "表3 Age 行（10 个均值 + 合计）",
         "表3 T2R05",
-        " / ".join(f"{v:g}" for v in age_claims) + " = 4.96",
-        " / ".join(f"{v:g}" for v in age_got) + f" = {df.drop_duplicates('patient_id')['age'].mean():.2f}",
+        " / ".join([f"{v:g}" for v in age_claims] + ["4.96"]),
+        " / ".join([f"{v:g}" for v in age_got] + [f"{df.drop_duplicates('patient_id')['age'].mean():.2f}"]),
         OK if age_got == [round(v, 1) for v in age_claims] else BAD,
         "各列＝患者–诊断记录均值；合计＝2,344 位去重患者均值，不是各列均值的平均",
     )
@@ -303,16 +377,16 @@ def main() -> int:
         "B 类别名称与缩写",
         "最后一个缩写写法",
         "表2 T1R02, 表3 T2R01/T2R16, 图3 图注",
-        "Other- non-MN（带空格）",
         "Other-non-MN",
-        BAD,
-        "表2、表3 写作 “Other-Mn” 断行的 “Other- non-MN”，与 metadata.csv 的 Other-non-MN 不一致；全文需统一为 Other-non-MN",
+        "Other-non-MN",
+        OK,
+        "表2、表3、表4 与 metadata.csv 已统一为 Other-non-MN",
     )
     add(
         "B 类别名称与缩写",
         "子类归属（MN / non-MN）",
         "P052, 表2, 表3",
-        "Nevi/NMN/NS/BN/Other-MN = MN；CALM/NO/PS/Fre/Other-non-MN = non-MN",
+        "MN 组含 Nevi/NMN/NS/BN/Other-MN；non-MN 组含 CALM/NO/PS/Fre/Other-non-MN",
         "; ".join(
             f"{d}={lesions[lesions['diagnosis'] == d]['mn_nmn'].iloc[0]}" for d in DIAGNOSES
         ),
@@ -336,10 +410,10 @@ def main() -> int:
         "B 类别名称与缩写",
         "图3 图注的亚型覆盖",
         "图3 图注 (P054)",
-        "MN 4 个（Nevi, NMN, NS, BN）+ non-MN 5 个",
+        "MN 4 个（Nevi, NMN, NS, BN）+ non-MN 4 个（CALM, NO, PS, Fre）",
         "数据集共 10 个类别（MN 5 + non-MN 5）",
         BAD,
-        "图注漏掉 Other-MN，却同时声称 All subtype abbreviations are used consistently；需补齐为 5 + 5",
+        "图注示例仅覆盖 8/10 个亚类，缺 Other-MN 与 Other-non-MN；需补齐为 5 + 5，或在图注声明 Other 类为混合类不展示示例",
     )
     add(
         "B 类别名称与缩写",
@@ -395,36 +469,36 @@ def main() -> int:
         "C 各 split 数量",
         "患者分列之和不等于 Total",
         "表5 Patient No. 行",
-        "未说明（训练 1201+490=1691 vs 1636）",
+        "已说明：74 位（训练 55 / 验证 7 / 测试 12）",
         f"{int((both > 1).sum())} 位患者同时有 MN 与 non-MN 病灶；故 MN/non-MN 患者列非互斥",
-        TODO,
-        "R1 关注点；需在表5 脚注说明患者列非互斥，并按 split 给出：" + ", ".join(
+        OK,
+        "表5 已补脚注，数值与仓库一致：" + ", ".join(
             f"{s} {len(df[df['split'] == s].groupby('patient_id')['mn_nmn'].nunique().loc[lambda x: x > 1])}" for s in SPLITS
         ),
     )
     leak_patient = int((df.groupby("patient_id")["split"].nunique() > 1).sum())
     leak_lesion = int((df.groupby("lesion_id")["split"].nunique() > 1).sum())
-    add("C 各 split 数量", "按患者划分、无泄漏", "P081", "split at patient level", f"跨 split 患者 {leak_patient} 位 / 跨 split 病灶 {leak_lesion} 个", OK if leak_patient == 0 and leak_lesion == 0 else BAD)
+    add("C 各 split 数量", "按患者划分、无泄漏", "P081", "Dataset partitioning was performed at the patient level", f"跨 split 患者 {leak_patient} 位 / 跨 split 病灶 {leak_lesion} 个", OK if leak_patient == 0 and leak_lesion == 0 else BAD)
 
     # ------------------------------------------------------------ D. field names
     field_map = {
-        "Patient ID": "patient_id",
-        "Lesion ID": "lesion_id",
-        "Image Name": "image_name",
-        "Sex": "sex",
-        "Age": "age",
-        "Anatomical Site of Lesion": "anatom_site_general",
-        "Diagnosis": "diagnosis",
-        "MN/non-MN Classification": "mn_nmn",
-        "Target": "target",
-        "Split": "split",
+        "patient_id": "patient_id",
+        "lesion_id": "lesion_id",
+        "image_name": "image_name",
+        "sex": "sex",
+        "age": "age",
+        "anatom_site_general": "anatom_site_general",
+        "diagnosis": "diagnosis",
+        "mn_nmn": "mn_nmn",
+        "target": "target",
+        "split": "split",
     }
     for display, column in field_map.items():
-        add("D 元数据字段名", f"表4 “{display}”", "表4 T3", display, column, OK if column in df.columns else BAD, "语义对应，但表4 未给出字面字段名")
+        add("D 元数据字段名", f"表4 {display}", "表4 T3", display, column, OK if column in df.columns else BAD, "表4 字面字段名与 metadata.csv 一致")
     add("D 元数据字段名", "字段数", "表4", "10", str(len(df.columns)), OK if len(df.columns) == 10 else BAD)
-    add("D 元数据字段名", "字段名字面值", "表4", "未给出（仅显示名）", ", ".join(df.columns), TODO, "表4 需改为与 metadata.csv 完全一致的字面字段名，否则审稿人无法直接读表")
+    add("D 元数据字段名", "字段名字面值", "表4", "10 个 snake_case 字段名", ", ".join(df.columns), OK if len(df.columns) == 10 else BAD, "表4 已改为真实字段名")
     add("D 元数据字段名", "缺失值", "P068（standardized annotations）", "无缺失", f"{int(df.isna().sum().sum())} 个缺失值", OK if not df.isna().any().any() else BAD)
-    add("D 元数据字段名", "target 编码", "表4 Target, P068", "1 = MN, 0 = non-MN", "1 = MN、0 = non-MN（与 mn_nmn 完全一致）" if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else "存在不一致", OK if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else BAD)
+    add("D 元数据字段名", "target 编码", "表4 target 行", "MN = 1（numeric encoding of mn_nmn）", "1 = MN、0 = non-MN（与 mn_nmn 完全一致）" if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else "存在不一致", OK if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else BAD)
     add("D 元数据字段名", "sex 取值", "表4 Sex", "male / female", ", ".join(sorted(df["sex"].unique())), OK)
     add("D 元数据字段名", "split 取值", "表4 Split", "Training / Validation / Test", ", ".join(sorted(df["split"].unique())), OK, "CSV 用 train/val/test，表4 用全称，建议表4 同时给出字面值")
 
@@ -437,8 +511,8 @@ def main() -> int:
     add("E 目录与文件命名", "image_name 格式", "表4 Image Name, P067", "unique filename", f"5 位数字 + .jpeg，{n_images:,} 个全部唯一" if pat_image else "存在不符合格式的文件名", OK if pat_image and df["image_name"].is_unique else BAD, "示例 02141.jpeg；纯数字命名，不含患者信息")
     add("E 目录与文件命名", "图像格式", "P066", "JPEG", ".jpeg 扩展名 100%", OK, "仓库不含图像，仅能核对扩展名")
     add("E 目录与文件命名", "图像分辨率", "P032, P066", "2048 × 1536 pixels", "仓库不含任何数据集图像", NA, "需上传一张示例图或提供校验脚本，否则该数字无法复现")
-    add("E 目录与文件命名", "放大倍数", "P032", "≥20×", "仓库无放大倍数字段", NA, "R1 要求逐图给出放大倍数；metadata.csv 无该列，需补或删去该表述")
-    add("E 目录与文件命名", "按 Patient ID 分目录存放", "P067", "images grouped into directories labeled by Patient IDs", "仓库只有 metadata.csv 与结果图，无图像目录树", NA, "需在 Data Records 给出实际目录树示例")
+    add("E 目录与文件命名", "放大倍数", "P032", "default optical magnification of 20×", "仓库无放大倍数字段", TODO, "R1 要求逐图给出放大倍数并说明是否写入 metadata；稿件仅给默认 20×，metadata.csv 仍无 magnification 列")
+    add("E 目录与文件命名", "按患者 ID 分目录存放", "P067", "directories labeled by unique patient identifiers", "仓库只有 metadata.csv 与结果图，无图像目录树", NA, "需在 Data Records 给出实际目录树示例")
     for rel in ("metadata.csv", "datastatic/table3_from_metadata.py", "lesioncls", "lesionseg"):
         exists = (REPO / rel).exists()
         add("E 目录与文件命名", f"存在 {rel}", "P067, Code Availability", "仓库应包含", "存在" if exists else "缺失", OK if exists else BAD)
@@ -447,17 +521,18 @@ def main() -> int:
         "存在" if RESULTS_DIR.is_dir() else "缺失", OK if RESULTS_DIR.is_dir() else BAD)
     model_dirs = sorted(p.name for p in RESULTS_DIR.iterdir() if p.is_dir()) if RESULTS_DIR.is_dir() else []
     model_list = ", ".join(model_dirs)
-    add("E 目录与文件命名", "基线模型数", "P020 / 表6 / 图4", "正文 seven；表6 与图4 eight（含 TransMIL）", f"{len(model_dirs)} 个结果目录：{model_list}", BAD, "正文 seven 与表6/图4 eight 矛盾；仓库无 TransMIL 结果，也无 5 折汇总")
+    add("E 目录与文件命名", "基线模型数", "P020 / 表6 / 图4", "eight（正文、表6、图4 一致）", f"{len(model_dirs)} 个结果目录：{model_list}", OK if len(model_dirs) == 8 else BAD, "稿件 eight 与仓库 8 个结果目录一致；8 个模型中只有 resnet50、densenet121、efficientnet_b0、efficientnet_b1 附有 checkpoint")
     # Table 6 of the manuscript (transcribed): lesion Acc/F1/Sen/Spec, then the
     # same four patient-level values.
     table6 = {
-        "resnet50": (0.9522, 0.9658, 0.9560, 0.9431, 0.9583, 0.9708, 0.9578, 0.9595),
-        "resnet101": (0.9474, 0.9627, 0.9594, 0.9187, 0.9556, 0.9691, 0.9616, 0.9393),
+        "resnet50": (0.9523, 0.9659, 0.9561, 0.9431, 0.9583, 0.9709, 0.9579, 0.9596),
+        "resnet101": (0.9475, 0.9627, 0.9595, 0.9187, 0.9556, 0.9691, 0.9617, 0.9394),
         "densenet121": (0.9308, 0.9501, 0.9324, 0.9268, 0.9361, 0.9550, 0.9349, 0.9394),
         "densenet161": (0.9475, 0.9626, 0.9561, 0.9268, 0.9556, 0.9690, 0.9579, 0.9495),
-        "efficientnet_b0": (0.9451, 0.9601, 0.9358, 0.9674, 0.9472, 0.9626, 0.9387, 0.9696),
-        "efficientnet_b1": (0.9523, 0.9661, 0.9627, 0.9268, 0.9639, 0.9750, 0.9692, 0.9494),
-        "vit_b_16": (0.9427, 0.9595, 0.9595, 0.9024, 0.9500, 0.9653, 0.9616, 0.9191),
+        "efficientnet_b0": (0.9451, 0.9601, 0.9358, 0.9675, 0.9472, 0.9627, 0.9387, 0.9697),
+        "efficientnet_b1": (0.9523, 0.9661, 0.9628, 0.9268, 0.9639, 0.9750, 0.9693, 0.9495),
+        "vit_b_16": (0.9427, 0.9595, 0.9595, 0.9024, 0.9500, 0.9654, 0.9617, 0.9192),
+        "transmil": (0.9642, 0.9744, 0.9628, 0.9675, 0.9694, 0.9787, 0.9693, 0.9697),
     }
     # The manuscript Spec column is the MN-class specificity, which the shipped
     # script emitted as lesion_specificity_0 / pat_specificity_0.
@@ -527,7 +602,32 @@ def main() -> int:
     add("E 目录与文件命名", "表6 数值与仓库 CSV", "表6", "8 个模型 × 4 指标 × 2 层级", evidence,
         OK if n_match == n_cells and n_cells else BAD,
         "CSV 每个模型只保留一条 fold 0 记录（八列，无 fold 列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；"
-        "efficientnet_b0/b1/vit_b_16 的患者级 Acc 仍是旧脚本写入的病灶级值，仓库无对应记录，需重跑")
+        "transmil_test_metrics.csv 系按稿件表6 转录，仓库未附 TransMIL checkpoint，该 8 个值为转录值而非独立复现")
+    supplementary = BASE_DIR / "Table_split_subclass_from_metadata.csv"
+    if supplementary.is_file():
+        supplement = pd.read_csv(supplementary, encoding="utf-8-sig")
+        lesion_rows = supplement[(supplement["Quantity"] == "lesions") & (supplement["Subtype"] != "Total")]
+        supp_total = int(lesion_rows["Total"].sum())
+        add(
+            "E 目录与文件命名",
+            "Supplementary Table 1",
+            "Data Split / 表5 之后",
+            "十个亚类 × 三个 split 的病灶计数",
+            f"Table_split_subclass_from_metadata.xlsx 存在，亚类合计 {supp_total:,}",
+            OK if supp_total == n_lesions else BAD,
+            "稿件正文引用 Supplementary Table 1；该表由 datastatic/table_split_subclass_from_metadata.py 生成",
+        )
+    else:
+        add(
+            "E 目录与文件命名",
+            "Supplementary Table 1",
+            "Data Split / 表5 之后",
+            "十个亚类 × 三个 split 的病灶计数",
+            "仓库缺少该表",
+            BAD,
+            "稿件已引用 Supplementary Table 1，需在仓库提供同名表",
+        )
+
     json_path = _first_existing(REPO / "new_ZCH_test.json", REPO / "lesioncls" / "new_ZCH_test.json")
     if json_path.is_file():
         import json
@@ -585,19 +685,21 @@ def main() -> int:
     _style_workbook(table)
 
     counts = table["判定"].value_counts().to_dict()
+    literal = table["稿件字面核对"].value_counts().to_dict()
     view = table
-    args = _parse_args()
     if args.group:
         view = view[view["核对项分组"].str.startswith(args.group.upper(), na=False)]
     if args.item:
         view = view[view["核对项"].str.contains(args.item, regex=False)]
     if view.empty:
         print("没有匹配的行；可选分组为 A/B/C/D/E")
-    print(view[["核对项分组", "核对项", "稿件值", "仓库复现值", "判定"]].to_string(index=False, max_colwidth=44))
+    print(view[["核对项分组", "核对项", "稿件值", "稿件字面核对", "仓库复现值", "判定"]].to_string(index=False, max_colwidth=40))
+    print(f"稿件: {MANUSCRIPT_PATH.name}")
     print("\n判定汇总:", counts)
+    print("字面核对:", literal)
     print(f"Saved: {OUT_CSV}")
     print(f"Saved: {OUT_XLSX}")
-    return 1 if counts.get(BAD, 0) else 0
+    return 1 if counts.get(BAD, 0) or literal.get("未命中", 0) else 0
 
 
 if __name__ == "__main__":

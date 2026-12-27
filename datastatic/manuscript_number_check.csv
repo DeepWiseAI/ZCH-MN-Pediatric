@@ -1,84 +1,85 @@
-﻿核对项分组,核对项,稿件位置,稿件值,仓库复现值,判定,备注
-A 总样本量,图像总数,"P010, P019, P061, P066","11,616","11,616",一致,
-A 总样本量,病灶数 (individual nevi),"P010, P019, P061","2,765","2,765",一致,
-A 总样本量,患者数,"P010, P019, P061","2,344","2,344",一致,
-A 总样本量,患者–诊断记录数（表3 Patient 行合计）,表3 T2R02,"2,437","2,437",一致,"81 位患者跨多个诊断类；2,344 + 93 = 2437；表3 该行不是患者数"
-A 总样本量,MN / non-MN 病灶数,表2 分类、表5 分列,未给出总数,"MN 2,005 / non-MN 760",需补充,"正文只给合计 2,765，未给 MN 与 non-MN 的病灶总数；该数可复现，建议写入 Data Overview"
-A 总样本量,多病灶/多图像关系,"P061, P067","2,765 个病灶 > 2,344 位患者",每位患者病灶 1–5；每病灶图像 1–28，均值 4.20,一致,R2 指出该句未解释；建议改为：2344 位患者贡献 2765 个病灶（部分患者有多处病灶）
-A 总样本量,解剖区域数,"P010, P044, 表1",seven anatomical regions,7 类,一致,
-A 总样本量,诊断类别数,"P052, 表2",10 类（MN 5 + non-MN 5）,10 类,一致,
-A 总样本量,年龄范围,P036（纳入标准 <18 岁）,under the age of 18,"0–17 岁（2,344 位患者均值 4.96）",一致,
-A 总样本量,采集时间窗,"P019, P031",September 2025 – May 2026,metadata.csv 无采集日期字段,无法复现,仓库无任何日期字段，审稿人无法核对时间窗；且与 Data Records 的 DOI 页面描述不一致
-B 类别名称与缩写,Nevi: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","1,522 / 1,797 / 6,324","1,522 / 1,797 / 6,324",一致,
-B 类别名称与缩写,NMN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",58 / 67 / 361,58 / 67 / 361,一致,
-B 类别名称与缩写,NS: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",52 / 54 / 283,52 / 54 / 283,一致,
-B 类别名称与缩写,BN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",62 / 63 / 284,62 / 63 / 284,一致,
-B 类别名称与缩写,Other-MN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",24 / 24 / 95,24 / 24 / 95,一致,
-B 类别名称与缩写,CALM: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","261 / 288 / 1,417","261 / 288 / 1,417",一致,
-B 类别名称与缩写,NO: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",108 / 111 / 696,108 / 111 / 696,一致,
-B 类别名称与缩写,PS: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",110 / 110 / 771,110 / 110 / 771,一致,
-B 类别名称与缩写,Fre: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",48 / 48 / 347,48 / 48 / 347,一致,
-B 类别名称与缩写,Other-non-MN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","192 / 203 / 1,038","192 / 203 / 1,038",一致,
-B 类别名称与缩写,表3 Male 行（10 个计数 / 合计）,表3 T2R03 / T2R04,"811 / 30 / 24 / 35 / 19 / 131 / 48 / 47 / 20 / 108 = 1,273","811 / 30 / 24 / 35 / 19 / 131 / 48 / 47 / 20 / 108 = 1,273",一致,"患者–诊断记录口径，分母 1,273 / 1,164"
-B 类别名称与缩写,表3 Female 行（10 个计数 / 合计）,表3 T2R03 / T2R04,"711 / 28 / 28 / 27 / 5 / 130 / 60 / 63 / 28 / 84 = 1,164","711 / 28 / 28 / 27 / 5 / 130 / 60 / 63 / 28 / 84 = 1,164",一致,"患者–诊断记录口径，分母 1,273 / 1,164"
-B 类别名称与缩写,表3 Age 行（10 个均值 + 合计）,表3 T2R05,5.7 / 7.4 / 3.5 / 5 / 5.3 / 3.3 / 2.5 / 2.7 / 8.3 / 2.6 = 4.96,5.7 / 7.4 / 3.5 / 5 / 5.3 / 3.3 / 2.5 / 2.7 / 8.3 / 2.6 = 4.96,一致,"各列＝患者–诊断记录均值；合计＝2,344 位去重患者均值，不是各列均值的平均"
-B 类别名称与缩写,表3 Scalp 行（10 个计数 / 合计）,表3 T2R07–T2R13,164 / 0 / 2 / 1 / 1 / 7 / 1 / 3 / 0 / 6 = 185,164 / 0 / 2 / 1 / 1 / 7 / 1 / 3 / 0 / 6 = 185,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,表3 Face/neck 行（10 个计数 / 合计）,表3 T2R07–T2R13,333 / 0 / 32 / 6 / 9 / 198 / 87 / 75 / 47 / 148 = 935,333 / 0 / 32 / 6 / 9 / 198 / 87 / 75 / 47 / 148 = 935,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,表3 Torso 行（10 个计数 / 合计）,表3 T2R07–T2R13,413 / 1 / 8 / 21 / 3 / 39 / 7 / 14 / 1 / 16 = 523,413 / 1 / 8 / 21 / 3 / 39 / 7 / 14 / 1 / 16 = 523,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,表3 Upper extremity 行（10 个计数 / 合计）,表3 T2R07–T2R13,115 / 0 / 3 / 18 / 2 / 4 / 6 / 7 / 0 / 8 = 163,115 / 0 / 3 / 18 / 2 / 4 / 6 / 7 / 0 / 8 = 163,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,表3 Lower extremity 行（10 个计数 / 合计）,表3 T2R07–T2R13,148 / 0 / 5 / 3 / 7 / 32 / 5 / 5 / 0 / 13 = 218,148 / 0 / 5 / 3 / 7 / 32 / 5 / 5 / 0 / 13 = 218,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,表3 Oral/genital 行（10 个计数 / 合计）,表3 T2R07–T2R13,39 / 0 / 1 / 0 / 1 / 2 / 0 / 0 / 0 / 1 = 44,39 / 0 / 1 / 0 / 1 / 2 / 0 / 0 / 0 / 1 = 44,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,表3 Palms/soles 行（10 个计数 / 合计）,表3 T2R07–T2R13,585 / 66 / 3 / 14 / 1 / 6 / 5 / 6 / 0 / 11 = 697,585 / 66 / 3 / 14 / 1 / 6 / 5 / 6 / 0 / 11 = 697,一致,病灶口径；单元格百分比按诊断列内部计算
-B 类别名称与缩写,最后一个缩写写法,"表2 T1R02, 表3 T2R01/T2R16, 图3 图注",Other- non-MN（带空格）,Other-non-MN,不一致,表2、表3 写作 “Other-Mn” 断行的 “Other- non-MN”，与 metadata.csv 的 Other-non-MN 不一致；全文需统一为 Other-non-MN
-B 类别名称与缩写,子类归属（MN / non-MN）,"P052, 表2, 表3",Nevi/NMN/NS/BN/Other-MN = MN；CALM/NO/PS/Fre/Other-non-MN = non-MN,Nevi=MN; NMN=MN; NS=MN; BN=MN; Other-MN=MN; CALM=non-MN; NO=non-MN; PS=non-MN; Fre=non-MN; Other-non-MN=non-MN,一致,每个病灶只对应一个 mn_nmn 取值，可复现
-B 类别名称与缩写,正文首次出现处定义,"P010 (MN), P019 (non-MN), P052 (10 个亚型)",首次出现处给出全称,10/10 亚型均在 P052 同一句给出全称 + 缩写；MN 见 P010，non-MN 见 P019,一致,正文本身合规，无需改动；R2 的问题出在图注与表2
-B 类别名称与缩写,图3 图注的亚型覆盖,图3 图注 (P054),"MN 4 个（Nevi, NMN, NS, BN）+ non-MN 5 个",数据集共 10 个类别（MN 5 + non-MN 5）,不一致,图注漏掉 Other-MN，却同时声称 All subtype abbreviations are used consistently；需补齐为 5 + 5
-B 类别名称与缩写,首次定义后的重复定义,"P061, P107–P118",P061 再次写 Nail Matrix Nevus (NMN)；诊断类别小节逐个重列全称,—,需补充,首次定义后正文应只用缩写；全称仅保留在词表与 P107–P118 的小节标题
-B 类别名称与缩写,表2 Nevi 行的写法,表2 Abbreviation 行,Nevi 列在 Abbreviation 行写作 Nevi,Nevi 是类别名，不是缩写,需补充,该列应写 — 或注明为类别名；同时建议表2 增加一列给出 metadata.csv 的字面取值
-C 各 split 数量,划分比例,P081,70% / 15% / 15%,69.4% / 15.2% / 15.3%,一致,按图像计；按病灶 69.9/15.0/15.2，按患者 69.8/14.8/15.4
-C 各 split 数量,train: 图像 / 病灶 / 患者,"P081, 表5 Total 列","8,066 图像 / 1,932 病灶 / 1,636 患者","8,066 / 1,932 / 1,636",一致,
-C 各 split 数量,val: 图像 / 病灶 / 患者,"P081, 表5 Total 列","1,771 图像 / 414 病灶 / 348 患者","1,771 / 414 / 348",一致,
-C 各 split 数量,test: 图像 / 病灶 / 患者,"P081, 表5 Total 列","1,779 图像 / 419 病灶 / 360 患者","1,779 / 419 / 360",一致,
-C 各 split 数量,train: 图像 MN / non-MN,表5,"5,157 / 2,909","5,157 / 2,909",一致,
-C 各 split 数量,train: 病灶 MN / non-MN,表5,"1,406 / 526","1,406 / 526",一致,
-C 各 split 数量,train: 患者 MN / non-MN,表5,"1,201 / 490","1,201 / 490",一致,
-C 各 split 数量,val: 图像 MN / non-MN,表5,"1,085 / 686","1,085 / 686",一致,
-C 各 split 数量,val: 病灶 MN / non-MN,表5,303 / 111,303 / 111,一致,
-C 各 split 数量,val: 患者 MN / non-MN,表5,253 / 102,253 / 102,一致,
-C 各 split 数量,test: 图像 MN / non-MN,表5,"1,105 / 674","1,105 / 674",一致,
-C 各 split 数量,test: 病灶 MN / non-MN,表5,296 / 123,296 / 123,一致,
-C 各 split 数量,test: 患者 MN / non-MN,表5,261 / 111,261 / 111,一致,
-C 各 split 数量,患者分列之和不等于 Total,表5 Patient No. 行,未说明（训练 1201+490=1691 vs 1636）,74 位患者同时有 MN 与 non-MN 病灶；故 MN/non-MN 患者列非互斥,需补充,"R1 关注点；需在表5 脚注说明患者列非互斥，并按 split 给出：train 55, val 7, test 12"
-C 各 split 数量,按患者划分、无泄漏,P081,split at patient level,跨 split 患者 0 位 / 跨 split 病灶 0 个,一致,
-D 元数据字段名,表4 “Patient ID”,表4 T3,Patient ID,patient_id,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Lesion ID”,表4 T3,Lesion ID,lesion_id,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Image Name”,表4 T3,Image Name,image_name,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Sex”,表4 T3,Sex,sex,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Age”,表4 T3,Age,age,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Anatomical Site of Lesion”,表4 T3,Anatomical Site of Lesion,anatom_site_general,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Diagnosis”,表4 T3,Diagnosis,diagnosis,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “MN/non-MN Classification”,表4 T3,MN/non-MN Classification,mn_nmn,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Target”,表4 T3,Target,target,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,表4 “Split”,表4 T3,Split,split,一致,语义对应，但表4 未给出字面字段名
-D 元数据字段名,字段数,表4,10,10,一致,
-D 元数据字段名,字段名字面值,表4,未给出（仅显示名）,"patient_id, lesion_id, image_name, sex, age, anatom_site_general, diagnosis, mn_nmn, target, split",需补充,表4 需改为与 metadata.csv 完全一致的字面字段名，否则审稿人无法直接读表
-D 元数据字段名,缺失值,P068（standardized annotations）,无缺失,0 个缺失值,一致,
-D 元数据字段名,target 编码,"表4 Target, P068","1 = MN, 0 = non-MN",1 = MN、0 = non-MN（与 mn_nmn 完全一致）,一致,
-D 元数据字段名,sex 取值,表4 Sex,male / female,"female, male",一致,
-D 元数据字段名,split 取值,表4 Split,Training / Validation / Test,"test, train, val",一致,CSV 用 train/val/test，表4 用全称，建议表4 同时给出字面值
-E 目录与文件命名,patient_id 格式,表4 Patient ID（未规定格式）,仅说明为去标识化编号,"ZCH + 4 位数字，2,344 个，范围 ZCH0001–ZCH2344",一致,格式可复现，但稿件未写；建议写入表4 或 Data Records
-E 目录与文件命名,lesion_id 格式,表4 Lesion ID（未规定格式）,仅说明为唯一编号,"ID + 4 位数字，2,765 个，全局唯一",一致,lesion_id 全局唯一且不跨患者，可在 Methods 说明
-E 目录与文件命名,image_name 格式,"表4 Image Name, P067",unique filename,"5 位数字 + .jpeg，11,616 个全部唯一",一致,示例 02141.jpeg；纯数字命名，不含患者信息
-E 目录与文件命名,图像格式,P066,JPEG,.jpeg 扩展名 100%,一致,仓库不含图像，仅能核对扩展名
-E 目录与文件命名,图像分辨率,"P032, P066",2048 × 1536 pixels,仓库不含任何数据集图像,无法复现,需上传一张示例图或提供校验脚本，否则该数字无法复现
-E 目录与文件命名,放大倍数,P032,≥20×,仓库无放大倍数字段,无法复现,R1 要求逐图给出放大倍数；metadata.csv 无该列，需补或删去该表述
-E 目录与文件命名,按 Patient ID 分目录存放,P067,images grouped into directories labeled by Patient IDs,仓库只有 metadata.csv 与结果图，无图像目录树,无法复现,需在 Data Records 给出实际目录树示例
-E 目录与文件命名,存在 metadata.csv,"P067, Code Availability",仓库应包含,存在,一致,
-E 目录与文件命名,存在 datastatic/table3_from_metadata.py,"P067, Code Availability",仓库应包含,存在,一致,
-E 目录与文件命名,存在 lesioncls,"P067, Code Availability",仓库应包含,存在,一致,
-E 目录与文件命名,存在 lesionseg,"P067, Code Availability",仓库应包含,存在,一致,
-E 目录与文件命名,存在 lesioncls/results_new_splits_open_ZCH_test,"P067, Code Availability",仓库应包含,存在,一致,
-E 目录与文件命名,基线模型数,P020 / 表6 / 图4,正文 seven；表6 与图4 eight（含 TransMIL）,"7 个结果目录：densenet121, densenet161, efficientnet_b0, efficientnet_b1, resnet101, resnet50, vit_b_16",不一致,正文 seven 与表6/图4 eight 矛盾；仓库无 TransMIL 结果，也无 5 折汇总
-E 目录与文件命名,表6 数值与仓库 CSV,表6,8 个模型 × 4 指标 × 2 层级,56/56 个数值与稿件一致,一致,CSV 每个模型只保留一条 fold 0 记录（八列，无 fold 列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；efficientnet_b0/b1/vit_b_16 的患者级 Acc 仍是旧脚本写入的病灶级值，仓库无对应记录，需重跑
-E 目录与文件命名,new_ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像,JSON 内 360 患者 / 419 病灶 / 1779 图像,一致,由 datastatic/build_new_zch_test_json.py 依据 split 列生成，逐条比对
-E 目录与文件命名,lesioncls/ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像，imgpath 相对图像根目录,JSON 内 360 患者 / 419 病灶 / 1779 图像，imgpath 为相对路径,一致,"分类脚本实际读取的清单；由 build_new_zch_test_json.py --root-dir """" 生成"
+﻿核对项分组,核对项,稿件位置,稿件值,稿件字面核对,仓库复现值,判定,备注
+A 总样本量,图像总数,"P010, P019, P061, P066","11,616",命中,"11,616",一致,
+A 总样本量,病灶数 (individual nevi),"P010, P019, P061","2,765",命中,"2,765",一致,
+A 总样本量,患者数,"P010, P019, P061","2,344",命中,"2,344",一致,
+A 总样本量,患者–诊断记录数（表3 Patient 行合计）,表3 T2R02,"2,437",命中,"2,437",一致,"81 位患者跨多个诊断类；2,344 + 93 = 2437；表3 该行不是患者数"
+A 总样本量,MN / non-MN 病灶数,表2 分类、表5 分列,"2,005 MN / 760 non-MN",命中,"MN 2,005 / non-MN 760",一致,"Data Records 已补为 11,616 图 / 2,765 病灶 / 2,344 患者 / 2,005 MN / 760 non-MN"
+A 总样本量,多病灶/多图像关系,"P061, P067","2,765 个病灶 > 2,344 位患者",不适用,每位患者病灶 1–5；每病灶图像 1–28，均值 4.20,一致,R2 指出该句未解释；建议改为：2344 位患者贡献 2765 个病灶（部分患者有多处病灶）
+A 总样本量,解剖区域数,"P010, P044, 表1",seven anatomical regions,命中,7 类,一致,
+A 总样本量,诊断类别数,"P052, 表2",10 类（MN 5 + non-MN 5）,不适用,10 类,一致,
+A 总样本量,年龄范围,P036（纳入标准 <18 岁）,under the age of 18,命中,"0–17 岁（2,344 位患者均值 4.96）",一致,
+A 总样本量,采集时间窗,"P019, P031",September 2025 and May 2026,命中,metadata.csv 无采集日期字段,无法复现,仓库无任何日期字段，审稿人无法核对时间窗；且与 Data Records 的 DOI 页面描述不一致
+B 类别名称与缩写,Nevi: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","1,522 / 1,797 / 6,324",命中,"1,522 / 1,797 / 6,324",一致,
+B 类别名称与缩写,NMN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",58 / 67 / 361,命中,58 / 67 / 361,一致,
+B 类别名称与缩写,NS: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",52 / 54 / 283,命中,52 / 54 / 283,一致,
+B 类别名称与缩写,BN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",62 / 63 / 284,命中,62 / 63 / 284,一致,
+B 类别名称与缩写,Other-MN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",24 / 24 / 95,命中,24 / 24 / 95,一致,
+B 类别名称与缩写,CALM: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","261 / 288 / 1,417",命中,"261 / 288 / 1,417",一致,
+B 类别名称与缩写,NO: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",108 / 111 / 696,命中,108 / 111 / 696,一致,
+B 类别名称与缩写,PS: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",110 / 110 / 771,命中,110 / 110 / 771,一致,
+B 类别名称与缩写,Fre: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",48 / 48 / 347,命中,48 / 48 / 347,一致,
+B 类别名称与缩写,Other-non-MN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","192 / 203 / 1,038",命中,"192 / 203 / 1,038",一致,
+B 类别名称与缩写,表3 Male 行（10 个计数 / 合计）,表3 T2R03 / T2R04,"811 / 30 / 24 / 35 / 19 / 131 / 48 / 47 / 20 / 108 / 1,273",命中,"811 / 30 / 24 / 35 / 19 / 131 / 48 / 47 / 20 / 108 / 1,273",一致,"患者–诊断记录口径，分母 1,273 / 1,164"
+B 类别名称与缩写,表3 Female 行（10 个计数 / 合计）,表3 T2R03 / T2R04,"711 / 28 / 28 / 27 / 5 / 130 / 60 / 63 / 28 / 84 / 1,164",不适用,"711 / 28 / 28 / 27 / 5 / 130 / 60 / 63 / 28 / 84 / 1,164",一致,"患者–诊断记录口径，分母 1,273 / 1,164"
+B 类别名称与缩写,表3 Age 行（10 个均值 + 合计）,表3 T2R05,5.7 / 7.4 / 3.5 / 5 / 5.3 / 3.3 / 2.5 / 2.7 / 8.3 / 2.6 / 4.96,不适用,5.7 / 7.4 / 3.5 / 5 / 5.3 / 3.3 / 2.5 / 2.7 / 8.3 / 2.6 / 4.96,一致,"各列＝患者–诊断记录均值；合计＝2,344 位去重患者均值，不是各列均值的平均"
+B 类别名称与缩写,表3 Scalp 行（10 个计数 / 合计）,表3 T2R07–T2R13,164 / 0 / 2 / 1 / 1 / 7 / 1 / 3 / 0 / 6 = 185,不适用,164 / 0 / 2 / 1 / 1 / 7 / 1 / 3 / 0 / 6 = 185,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,表3 Face/neck 行（10 个计数 / 合计）,表3 T2R07–T2R13,333 / 0 / 32 / 6 / 9 / 198 / 87 / 75 / 47 / 148 = 935,不适用,333 / 0 / 32 / 6 / 9 / 198 / 87 / 75 / 47 / 148 = 935,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,表3 Torso 行（10 个计数 / 合计）,表3 T2R07–T2R13,413 / 1 / 8 / 21 / 3 / 39 / 7 / 14 / 1 / 16 = 523,不适用,413 / 1 / 8 / 21 / 3 / 39 / 7 / 14 / 1 / 16 = 523,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,表3 Upper extremity 行（10 个计数 / 合计）,表3 T2R07–T2R13,115 / 0 / 3 / 18 / 2 / 4 / 6 / 7 / 0 / 8 = 163,不适用,115 / 0 / 3 / 18 / 2 / 4 / 6 / 7 / 0 / 8 = 163,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,表3 Lower extremity 行（10 个计数 / 合计）,表3 T2R07–T2R13,148 / 0 / 5 / 3 / 7 / 32 / 5 / 5 / 0 / 13 = 218,不适用,148 / 0 / 5 / 3 / 7 / 32 / 5 / 5 / 0 / 13 = 218,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,表3 Oral/genital 行（10 个计数 / 合计）,表3 T2R07–T2R13,39 / 0 / 1 / 0 / 1 / 2 / 0 / 0 / 0 / 1 = 44,不适用,39 / 0 / 1 / 0 / 1 / 2 / 0 / 0 / 0 / 1 = 44,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,表3 Palms/soles 行（10 个计数 / 合计）,表3 T2R07–T2R13,585 / 66 / 3 / 14 / 1 / 6 / 5 / 6 / 0 / 11 = 697,不适用,585 / 66 / 3 / 14 / 1 / 6 / 5 / 6 / 0 / 11 = 697,一致,病灶口径；单元格百分比按诊断列内部计算
+B 类别名称与缩写,最后一个缩写写法,"表2 T1R02, 表3 T2R01/T2R16, 图3 图注",Other-non-MN,命中,Other-non-MN,一致,表2、表3、表4 与 metadata.csv 已统一为 Other-non-MN
+B 类别名称与缩写,子类归属（MN / non-MN）,"P052, 表2, 表3",MN 组含 Nevi/NMN/NS/BN/Other-MN；non-MN 组含 CALM/NO/PS/Fre/Other-non-MN,不适用,Nevi=MN; NMN=MN; NS=MN; BN=MN; Other-MN=MN; CALM=non-MN; NO=non-MN; PS=non-MN; Fre=non-MN; Other-non-MN=non-MN,一致,每个病灶只对应一个 mn_nmn 取值，可复现
+B 类别名称与缩写,正文首次出现处定义,"P010 (MN), P019 (non-MN), P052 (10 个亚型)",首次出现处给出全称,不适用,10/10 亚型均在 P052 同一句给出全称 + 缩写；MN 见 P010，non-MN 见 P019,一致,正文本身合规，无需改动；R2 的问题出在图注与表2
+B 类别名称与缩写,图3 图注的亚型覆盖,图3 图注 (P054),"MN 4 个（Nevi, NMN, NS, BN）+ non-MN 4 个（CALM, NO, PS, Fre）",不适用,数据集共 10 个类别（MN 5 + non-MN 5）,不一致,图注示例仅覆盖 8/10 个亚类，缺 Other-MN 与 Other-non-MN；需补齐为 5 + 5，或在图注声明 Other 类为混合类不展示示例
+B 类别名称与缩写,首次定义后的重复定义,"P061, P107–P118",P061 再次写 Nail Matrix Nevus (NMN)；诊断类别小节逐个重列全称,不适用,—,需补充,首次定义后正文应只用缩写；全称仅保留在词表与 P107–P118 的小节标题
+B 类别名称与缩写,表2 Nevi 行的写法,表2 Abbreviation 行,Nevi 列在 Abbreviation 行写作 Nevi,不适用,Nevi 是类别名，不是缩写,需补充,该列应写 — 或注明为类别名；同时建议表2 增加一列给出 metadata.csv 的字面取值
+C 各 split 数量,划分比例,P081,70% / 15% / 15%,命中,69.4% / 15.2% / 15.3%,一致,按图像计；按病灶 69.9/15.0/15.2，按患者 69.8/14.8/15.4
+C 各 split 数量,train: 图像 / 病灶 / 患者,"P081, 表5 Total 列","8,066 图像 / 1,932 病灶 / 1,636 患者",不适用,"8,066 / 1,932 / 1,636",一致,
+C 各 split 数量,val: 图像 / 病灶 / 患者,"P081, 表5 Total 列","1,771 图像 / 414 病灶 / 348 患者",不适用,"1,771 / 414 / 348",一致,
+C 各 split 数量,test: 图像 / 病灶 / 患者,"P081, 表5 Total 列","1,779 图像 / 419 病灶 / 360 患者",不适用,"1,779 / 419 / 360",一致,
+C 各 split 数量,train: 图像 MN / non-MN,表5,"5,157 / 2,909",命中,"5,157 / 2,909",一致,
+C 各 split 数量,train: 病灶 MN / non-MN,表5,"1,406 / 526",命中,"1,406 / 526",一致,
+C 各 split 数量,train: 患者 MN / non-MN,表5,"1,201 / 490",命中,"1,201 / 490",一致,
+C 各 split 数量,val: 图像 MN / non-MN,表5,"1,085 / 686",命中,"1,085 / 686",一致,
+C 各 split 数量,val: 病灶 MN / non-MN,表5,303 / 111,命中,303 / 111,一致,
+C 各 split 数量,val: 患者 MN / non-MN,表5,253 / 102,命中,253 / 102,一致,
+C 各 split 数量,test: 图像 MN / non-MN,表5,"1,105 / 674",命中,"1,105 / 674",一致,
+C 各 split 数量,test: 病灶 MN / non-MN,表5,296 / 123,命中,296 / 123,一致,
+C 各 split 数量,test: 患者 MN / non-MN,表5,261 / 111,命中,261 / 111,一致,
+C 各 split 数量,患者分列之和不等于 Total,表5 Patient No. 行,已说明：74 位（训练 55 / 验证 7 / 测试 12）,不适用,74 位患者同时有 MN 与 non-MN 病灶；故 MN/non-MN 患者列非互斥,一致,"表5 已补脚注，数值与仓库一致：train 55, val 7, test 12"
+C 各 split 数量,按患者划分、无泄漏,P081,Dataset partitioning was performed at the patient level,命中,跨 split 患者 0 位 / 跨 split 病灶 0 个,一致,
+D 元数据字段名,表4 patient_id,表4 T3,patient_id,命中,patient_id,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 lesion_id,表4 T3,lesion_id,命中,lesion_id,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 image_name,表4 T3,image_name,命中,image_name,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 sex,表4 T3,sex,命中,sex,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 age,表4 T3,age,命中,age,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 anatom_site_general,表4 T3,anatom_site_general,命中,anatom_site_general,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 diagnosis,表4 T3,diagnosis,命中,diagnosis,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 mn_nmn,表4 T3,mn_nmn,命中,mn_nmn,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 target,表4 T3,target,命中,target,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,表4 split,表4 T3,split,命中,split,一致,表4 字面字段名与 metadata.csv 一致
+D 元数据字段名,字段数,表4,10,命中,10,一致,
+D 元数据字段名,字段名字面值,表4,10 个 snake_case 字段名,不适用,"patient_id, lesion_id, image_name, sex, age, anatom_site_general, diagnosis, mn_nmn, target, split",一致,表4 已改为真实字段名
+D 元数据字段名,缺失值,P068（standardized annotations）,无缺失,不适用,0 个缺失值,一致,
+D 元数据字段名,target 编码,表4 target 行,MN = 1（numeric encoding of mn_nmn）,命中,1 = MN、0 = non-MN（与 mn_nmn 完全一致）,一致,
+D 元数据字段名,sex 取值,表4 Sex,male / female,命中,"female, male",一致,
+D 元数据字段名,split 取值,表4 Split,Training / Validation / Test,命中,"test, train, val",一致,CSV 用 train/val/test，表4 用全称，建议表4 同时给出字面值
+E 目录与文件命名,patient_id 格式,表4 Patient ID（未规定格式）,仅说明为去标识化编号,不适用,"ZCH + 4 位数字，2,344 个，范围 ZCH0001–ZCH2344",一致,格式可复现，但稿件未写；建议写入表4 或 Data Records
+E 目录与文件命名,lesion_id 格式,表4 Lesion ID（未规定格式）,仅说明为唯一编号,不适用,"ID + 4 位数字，2,765 个，全局唯一",一致,lesion_id 全局唯一且不跨患者，可在 Methods 说明
+E 目录与文件命名,image_name 格式,"表4 Image Name, P067",unique filename,命中,"5 位数字 + .jpeg，11,616 个全部唯一",一致,示例 02141.jpeg；纯数字命名，不含患者信息
+E 目录与文件命名,图像格式,P066,JPEG,命中,.jpeg 扩展名 100%,一致,仓库不含图像，仅能核对扩展名
+E 目录与文件命名,图像分辨率,"P032, P066",2048 × 1536 pixels,命中,仓库不含任何数据集图像,无法复现,需上传一张示例图或提供校验脚本，否则该数字无法复现
+E 目录与文件命名,放大倍数,P032,default optical magnification of 20×,命中,仓库无放大倍数字段,需补充,R1 要求逐图给出放大倍数并说明是否写入 metadata；稿件仅给默认 20×，metadata.csv 仍无 magnification 列
+E 目录与文件命名,按患者 ID 分目录存放,P067,directories labeled by unique patient identifiers,命中,仓库只有 metadata.csv 与结果图，无图像目录树,无法复现,需在 Data Records 给出实际目录树示例
+E 目录与文件命名,存在 metadata.csv,"P067, Code Availability",仓库应包含,不适用,存在,一致,
+E 目录与文件命名,存在 datastatic/table3_from_metadata.py,"P067, Code Availability",仓库应包含,不适用,存在,一致,
+E 目录与文件命名,存在 lesioncls,"P067, Code Availability",仓库应包含,不适用,存在,一致,
+E 目录与文件命名,存在 lesionseg,"P067, Code Availability",仓库应包含,不适用,存在,一致,
+E 目录与文件命名,存在 lesioncls/results_new_splits_open_ZCH_test,"P067, Code Availability",仓库应包含,不适用,存在,一致,
+E 目录与文件命名,基线模型数,P020 / 表6 / 图4,eight（正文、表6、图4 一致）,命中,"8 个结果目录：densenet121, densenet161, efficientnet_b0, efficientnet_b1, resnet101, resnet50, transmil, vit_b_16",一致,稿件 eight 与仓库 8 个结果目录一致；8 个模型中只有 resnet50、densenet121、efficientnet_b0、efficientnet_b1 附有 checkpoint
+E 目录与文件命名,表6 数值与仓库 CSV,表6,8 个模型 × 4 指标 × 2 层级,不适用,64/64 个数值与稿件一致,一致,CSV 每个模型只保留一条 fold 0 记录（八列，无 fold 列）；1e-4 以内的差值来自稿件截断与 CSV 四舍五入；transmil_test_metrics.csv 系按稿件表6 转录，仓库未附 TransMIL checkpoint，该 8 个值为转录值而非独立复现
+E 目录与文件命名,Supplementary Table 1,Data Split / 表5 之后,十个亚类 × 三个 split 的病灶计数,不适用,"Table_split_subclass_from_metadata.xlsx 存在，亚类合计 2,765",一致,稿件正文引用 Supplementary Table 1；该表由 datastatic/table_split_subclass_from_metadata.py 生成
+E 目录与文件命名,new_ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像,不适用,JSON 内 360 患者 / 419 病灶 / 1779 图像,一致,由 datastatic/build_new_zch_test_json.py 依据 split 列生成，逐条比对
+E 目录与文件命名,lesioncls/ZCH_test.json 与 split 列一致性,"P081, 表5 Test 列",360 患者 / 419 病灶 / 1779 图像，imgpath 相对图像根目录,不适用,JSON 内 360 患者 / 419 病灶 / 1779 图像，imgpath 为相对路径,一致,"分类脚本实际读取的清单；由 build_new_zch_test_json.py --root-dir """" 生成"

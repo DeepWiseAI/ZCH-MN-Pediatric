@@ -132,8 +132,9 @@ cell disagrees with the manuscript. All 27 cells match.
 
 The non-MN and MN patient columns are not mutually exclusive: a child with lesions
 in both classes is counted in both columns while `Total` counts them once, which is
-why 1,201 + 490 exceeds 1,636 in the training set. Table 5 should state this in a
-footnote.
+why 1,201 + 490 exceeds 1,636 in the training set. Table 5 carries a footnote to
+this effect: 74 patients had both MN and non-MN lesions, 55 in training, 7 in
+validation and 12 in test.
 
 ## Baseline classification
 
@@ -146,6 +147,10 @@ footnote.
 | `Datasets/skin_data.py`, `Datasets/skin_data_mil.py` | One averaged image vs. one bag of images per lesion |
 | `ckpts_new_splites/` | `{model}_best.pth` checkpoints |
 | `results_new_splits_open_ZCH_test/` | Metrics and confusion matrices |
+
+Weights are included for ResNet50, DenseNet121, EfficientNet-B0 and EfficientNet-B1.
+The remaining four architectures ship their test metrics and confusion matrices
+only.
 
 
 ```bash
@@ -166,13 +171,13 @@ Table 6 of the manuscript:
 
 | Architecture | Lesion Acc | Lesion F1 | Lesion Sen | Lesion Spec | Patient Acc | Patient F1 | Patient Sen | Patient Spec |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ResNet50 | 0.9522 | 0.9658 | 0.9560 | 0.9431 | 0.9583 | 0.9708 | 0.9578 | 0.9595 |
-| ResNet101 | 0.9474 | 0.9627 | 0.9594 | 0.9187 | 0.9556 | 0.9691 | 0.9616 | 0.9393 |
+| ResNet50 | 0.9523 | 0.9659 | 0.9561 | 0.9431 | 0.9583 | 0.9709 | 0.9579 | 0.9596 |
+| ResNet101 | 0.9475 | 0.9627 | 0.9595 | 0.9187 | 0.9556 | 0.9691 | 0.9617 | 0.9394 |
 | DenseNet121 | 0.9308 | 0.9501 | 0.9324 | 0.9268 | 0.9361 | 0.9550 | 0.9349 | 0.9394 |
 | DenseNet161 | 0.9475 | 0.9626 | 0.9561 | 0.9268 | 0.9556 | 0.9690 | 0.9579 | 0.9495 |
-| EfficientNet-B0 | 0.9451 | 0.9601 | 0.9358 | 0.9674 | 0.9472 | 0.9626 | 0.9387 | 0.9696 |
-| EfficientNet-B1 | 0.9523 | 0.9661 | 0.9627 | 0.9268 | 0.9639 | 0.9750 | 0.9692 | 0.9494 |
-| ViT-B/16 | 0.9427 | 0.9595 | 0.9595 | 0.9024 | 0.9500 | 0.9653 | 0.9616 | 0.9191 |
+| EfficientNet-B0 | 0.9451 | 0.9601 | 0.9358 | 0.9675 | 0.9472 | 0.9627 | 0.9387 | 0.9697 |
+| EfficientNet-B1 | 0.9523 | 0.9661 | 0.9628 | 0.9268 | 0.9639 | 0.9750 | 0.9693 | 0.9495 |
+| Vit_b_16 | 0.9427 | 0.9595 | 0.9595 | 0.9024 | 0.9500 | 0.9654 | 0.9617 | 0.9192 |
 | TransMIL | 0.9642 | 0.9744 | 0.9628 | 0.9675 | 0.9694 | 0.9787 | 0.9693 | 0.9697 |
 
 

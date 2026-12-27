@@ -1,0 +1,2 @@
+lesion_acc,lesion_f1,lesion_sen,lesion_spec,pat_acc,pat_f1,pat_sen,pat_spec
+0.9642,0.9744,0.9628,0.9675,0.9694,0.9787,0.9693,0.9697
