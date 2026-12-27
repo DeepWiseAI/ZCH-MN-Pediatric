@@ -153,13 +153,9 @@ bash run_test.sh              # seven backbones, fold 0
 bash run_test_transmil.sh     # TransMIL
 ```
 
-`test.py` takes `--which_model` (the seven names), `--json_path`
+`test.py` takes `--which_model` (the model names), `--json_path`
 (`./ZCH_test.json`), `--root_path`, `--seg_path`, `--fold` (0), `--bs` (32) and
-`--device` (`cuda`); `--lr` and `--epochs` are unused. Every weight is replaced by
-the checkpoint, so `weights=None` is used when the model is built.
-`test_transmil.py` takes `--ckpt` (default `ckpts_new_splites/transmil_best.pth`,
-which may hold the backbone and the TransMIL weights in one file) and stops if the
-file is missing. Both scripts take the interpreter from `$PY` (default `python`).
+`--device` (`cuda`).
 
 Each run appends one row to `{model}_test_metrics.csv` and writes the two confusion
 matrices. The row holds the eight quantities of Table 6, in table order:
