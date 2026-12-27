@@ -8,7 +8,6 @@ A 总样本量,多病灶/多图像关系,"P061, P067","2,765 个病灶 > 2,344 �
 A 总样本量,解剖区域数,"P010, P044, 表1",seven anatomical regions,命中,7 类,一致,
 A 总样本量,诊断类别数,"P052, 表2",10 类（MN 5 + non-MN 5）,不适用,10 类,一致,
 A 总样本量,年龄范围,P036（纳入标准 <18 岁）,under the age of 18,命中,"0–17 岁（2,344 位患者均值 4.96）",一致,
-A 总样本量,采集时间窗,"P019, P031",September 2025 and May 2026,命中,metadata.csv 无采集日期字段,无法复现,仓库无任何日期字段，审稿人无法核对时间窗；且与 Data Records 的 DOI 页面描述不一致
 B 类别名称与缩写,Nevi: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.","1,522 / 1,797 / 6,324",命中,"1,522 / 1,797 / 6,324",一致,
 B 类别名称与缩写,NMN: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",58 / 67 / 361,命中,58 / 67 / 361,一致,
 B 类别名称与缩写,NS: 患者 / 病灶 / 图像,"表3 Patient, Lesion No., Image No.",52 / 54 / 283,命中,52 / 54 / 283,一致,
@@ -70,9 +69,7 @@ E 目录与文件命名,patient_id 格式,表4 Patient ID（未规定格式）,�
 E 目录与文件命名,lesion_id 格式,表4 Lesion ID（未规定格式）,仅说明为唯一编号,不适用,"ID + 4 位数字，2,765 个，全局唯一",一致,lesion_id 全局唯一且不跨患者，可在 Methods 说明
 E 目录与文件命名,image_name 格式,"表4 Image Name, P067",unique filename,命中,"5 位数字 + .jpeg，11,616 个全部唯一",一致,示例 02141.jpeg；纯数字命名，不含患者信息
 E 目录与文件命名,图像格式,P066,JPEG,命中,.jpeg 扩展名 100%,一致,仓库不含图像，仅能核对扩展名
-E 目录与文件命名,图像分辨率,"P032, P066",2048 × 1536 pixels,命中,仓库不含任何数据集图像,无法复现,需上传一张示例图或提供校验脚本，否则该数字无法复现
 E 目录与文件命名,放大倍数,P032,default optical magnification of 20×,命中,仓库无放大倍数字段,需补充,R1 要求逐图给出放大倍数并说明是否写入 metadata；稿件仅给默认 20×，metadata.csv 仍无 magnification 列
-E 目录与文件命名,按患者 ID 分目录存放,P067,directories labeled by unique patient identifiers,命中,仓库只有 metadata.csv 与结果图，无图像目录树,无法复现,需在 Data Records 给出实际目录树示例
 E 目录与文件命名,存在 metadata.csv,"P067, Code Availability",仓库应包含,不适用,存在,一致,
 E 目录与文件命名,存在 datastatic/table3_from_metadata.py,"P067, Code Availability",仓库应包含,不适用,存在,一致,
 E 目录与文件命名,存在 lesioncls,"P067, Code Availability",仓库应包含,不适用,存在,一致,

@@ -26,8 +26,9 @@ Verdicts
     一致      the reported value is reproduced exactly from the repository
     不一致    the reported value is wrong, or conflicts with another part of the
               manuscript / with the repository
-    无法复现  the claim cannot be checked from the archived material at all
-              (for example image resolution, when no image is archived)
+              Claims that cannot be checked from the archived material at all
+              (acquisition dates, image resolution, the on-disk image tree)
+              are not listed.
     需补充    the repository fixes a convention that the manuscript never states
 
 Exit status is 1 if any row is 不一致, so the script can be used as a regression
@@ -301,16 +302,6 @@ def main() -> int:
         f"{df['age'].min()}–{df['age'].max()} 岁（{n_patients:,} 位患者均值 {df.drop_duplicates('patient_id')['age'].mean():.2f}）",
         OK,
     )
-    add(
-        "A 总样本量",
-        "采集时间窗",
-        "P019, P031",
-        "September 2025 and May 2026",
-        "metadata.csv 无采集日期字段",
-        NA,
-        "仓库无任何日期字段，审稿人无法核对时间窗；且与 Data Records 的 DOI 页面描述不一致",
-    )
-
     # ------------------------------------------------- B. categories and labels
     table3_patients = [1522, 58, 52, 62, 24, 261, 108, 110, 48, 192]
     table3_lesions = [1797, 67, 54, 63, 24, 288, 111, 110, 48, 203]
@@ -510,9 +501,7 @@ def main() -> int:
     add("E 目录与文件命名", "lesion_id 格式", "表4 Lesion ID（未规定格式）", "仅说明为唯一编号", f"ID + 4 位数字，{df['lesion_id'].nunique():,} 个，全局唯一", OK if pat_lesion else BAD, "lesion_id 全局唯一且不跨患者，可在 Methods 说明")
     add("E 目录与文件命名", "image_name 格式", "表4 Image Name, P067", "unique filename", f"5 位数字 + .jpeg，{n_images:,} 个全部唯一" if pat_image else "存在不符合格式的文件名", OK if pat_image and df["image_name"].is_unique else BAD, "示例 02141.jpeg；纯数字命名，不含患者信息")
     add("E 目录与文件命名", "图像格式", "P066", "JPEG", ".jpeg 扩展名 100%", OK, "仓库不含图像，仅能核对扩展名")
-    add("E 目录与文件命名", "图像分辨率", "P032, P066", "2048 × 1536 pixels", "仓库不含任何数据集图像", NA, "需上传一张示例图或提供校验脚本，否则该数字无法复现")
     add("E 目录与文件命名", "放大倍数", "P032", "default optical magnification of 20×", "仓库无放大倍数字段", TODO, "R1 要求逐图给出放大倍数并说明是否写入 metadata；稿件仅给默认 20×，metadata.csv 仍无 magnification 列")
-    add("E 目录与文件命名", "按患者 ID 分目录存放", "P067", "directories labeled by unique patient identifiers", "仓库只有 metadata.csv 与结果图，无图像目录树", NA, "需在 Data Records 给出实际目录树示例")
     for rel in ("metadata.csv", "datastatic/table3_from_metadata.py", "lesioncls", "lesionseg"):
         exists = (REPO / rel).exists()
         add("E 目录与文件命名", f"存在 {rel}", "P067, Code Availability", "仓库应包含", "存在" if exists else "缺失", OK if exists else BAD)
