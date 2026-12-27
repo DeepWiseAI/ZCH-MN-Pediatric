@@ -136,23 +136,6 @@ in both classes is counted in both columns while `Total` counts them once, which
 why 1,201 + 490 exceeds 1,636 in the training set. Table 5 should state this in a
 footnote.
 
-## Manuscript number checklist
-
-`datastatic/verify_manuscript_numbers.py` recomputes every number quoted in the
-manuscript and writes the comparison to `datastatic/manuscript_number_check.csv`
-and `.xlsx`.
-
-```bash
-python datastatic/verify_manuscript_numbers.py                 # all rows
-python datastatic/verify_manuscript_numbers.py --group C       # one section (A-E)
-python datastatic/verify_manuscript_numbers.py --item 图像总数  # one row
-```
-
-Verdicts are `一致`, `不一致`, `无法复现` (nothing archived can prove the claim)
-and `需补充` (the repository fixes a convention the manuscript never states). The
-current run gives 70 `一致`, 4 `不一致`, 4 `无法复现` and 5 `需补充`. The script
-exits with status 1 while any row is `不一致`.
-
 ## Test-split list
 
 `lesioncls/new_ZCH_test.json` maps every patient of the test split to their
