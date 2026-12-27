@@ -509,7 +509,7 @@ def main() -> int:
         "Image Acquisition、Table 4",
         "default optical magnification of 20×",
         f"metadata.csv 全部 {len(df):,} 行 = {sorted(set(magnification)) if magnification is not None else '无该列'}",
-        OK if magnification is not None and bool((magnification == 20).all()) else TODO,
+        OK if magnification is not None and bool((magnification.astype(str).str.lower() == "20x").all()) else TODO,
         "metadata.csv 已增列 magnification，取值恒为 20，与稿件默认 20× 一致",
     )
     for rel in ("metadata.csv", "datastatic/table3_from_metadata.py", "lesioncls", "lesionseg"):

@@ -41,7 +41,7 @@ the manuscript summarizes the fields:
 | `mn_nmn` | `MN`, `non-MN` | Binary label used for classification. |
 | `target` | `1`, `0` | Numeric encoding of `mn_nmn` (MN = 1). |
 | `split` | `train`, `val`, `test` | Data split used for the baseline experiments. |
-| `magnification` | `20` | Optical magnification used at acquisition. |
+| `magnification` | `20x` | Optical magnification used at acquisition. |
 
 The split is assigned per patient: a lesion and all of its images stay in one
 subset and no patient appears in two subsets.
