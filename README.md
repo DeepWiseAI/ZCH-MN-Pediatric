@@ -148,11 +148,6 @@ validation and 12 in test.
 | `ckpts_new_splites/` | `{model}_best.pth` checkpoints |
 | `results_new_splits_open_ZCH_test/` | Metrics and confusion matrices |
 
-Weights are included for ResNet50, DenseNet121, EfficientNet-B0 and EfficientNet-B1.
-The remaining four architectures ship their test metrics and confusion matrices
-only.
-
-
 ```bash
 bash run_test.sh              # seven backbones, fold 0
 bash run_test_transmil.sh     # TransMIL
