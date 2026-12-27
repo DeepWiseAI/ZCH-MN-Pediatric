@@ -26,7 +26,7 @@ from the data record cited in the Data Availability statement of the manuscript.
 `metadata.csv` provides standardized annotations for each dermoscopic image:
 patient-level attributes (sex and age), lesion-level information (anatomical site
 and clinical diagnosis), a binary target label, and the assigned partition. It has
-one row per image, 11,616 rows in 10 columns, with no missing values. Table 4 of
+one row per image, 11,616 rows in 11 columns, with no missing values. Table 4 of
 the manuscript summarizes the fields:
 
 | Metadata Field | Values | Description |
@@ -41,6 +41,7 @@ the manuscript summarizes the fields:
 | `mn_nmn` | `MN`, `non-MN` | Binary label used for classification. |
 | `target` | `1`, `0` | Numeric encoding of `mn_nmn` (MN = 1). |
 | `split` | `train`, `val`, `test` | Data split used for the baseline experiments. |
+| `magnification` | `20` | Optical magnification used at acquisition; identical for every image. |
 
 The split is assigned per patient: a lesion and all of its images stay in one
 subset and no patient appears in two subsets.

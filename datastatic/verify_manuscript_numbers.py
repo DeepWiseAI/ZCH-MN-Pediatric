@@ -486,8 +486,8 @@ def main() -> int:
     }
     for display, column in field_map.items():
         add("D 元数据字段名", f"表4 {display}", "表4 T3", display, column, OK if column in df.columns else BAD, "表4 字面字段名与 metadata.csv 一致")
-    add("D 元数据字段名", "字段数", "表4", "10", str(len(df.columns)), OK if len(df.columns) == 10 else BAD)
-    add("D 元数据字段名", "字段名字面值", "表4", "10 个 snake_case 字段名", ", ".join(df.columns), OK if len(df.columns) == 10 else BAD, "表4 已改为真实字段名")
+    add("D 元数据字段名", "字段数", "表4 现列 10 个字段", "10（Table 4）", f"metadata.csv {len(df.columns)} 列", OK if len(df.columns) == 10 else TODO, "metadata.csv 新增 magnification 列，Table 4 需同步增加一行")
+    add("D 元数据字段名", "字段名字面值", "表4", "10 个 snake_case 字段名（Table 4）", ", ".join(df.columns), OK if len(df.columns) == 10 else TODO, "metadata.csv 现为 11 列，Table 4 尚未列出 magnification")
     add("D 元数据字段名", "缺失值", "P068（standardized annotations）", "无缺失", f"{int(df.isna().sum().sum())} 个缺失值", OK if not df.isna().any().any() else BAD)
     add("D 元数据字段名", "target 编码", "表4 target 行", "MN = 1（numeric encoding of mn_nmn）", "1 = MN、0 = non-MN（与 mn_nmn 完全一致）" if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else "存在不一致", OK if bool(((df["mn_nmn"] == "MN") == (df["target"] == 1)).all()) else BAD)
     add("D 元数据字段名", "sex 取值", "表4 Sex", "male / female", ", ".join(sorted(df["sex"].unique())), OK)
@@ -501,7 +501,16 @@ def main() -> int:
     add("E 目录与文件命名", "lesion_id 格式", "表4 Lesion ID（未规定格式）", "仅说明为唯一编号", f"ID + 4 位数字，{df['lesion_id'].nunique():,} 个，全局唯一", OK if pat_lesion else BAD, "lesion_id 全局唯一且不跨患者，可在 Methods 说明")
     add("E 目录与文件命名", "image_name 格式", "表4 Image Name, P067", "unique filename", f"5 位数字 + .jpeg，{n_images:,} 个全部唯一" if pat_image else "存在不符合格式的文件名", OK if pat_image and df["image_name"].is_unique else BAD, "示例 02141.jpeg；纯数字命名，不含患者信息")
     add("E 目录与文件命名", "图像格式", "P066", "JPEG", ".jpeg 扩展名 100%", OK, "仓库不含图像，仅能核对扩展名")
-    add("E 目录与文件命名", "放大倍数", "P032", "default optical magnification of 20×", "仓库无放大倍数字段", TODO, "R1 要求逐图给出放大倍数并说明是否写入 metadata；稿件仅给默认 20×，metadata.csv 仍无 magnification 列")
+    magnification = df["magnification"] if "magnification" in df.columns else None
+    add(
+        "E 目录与文件命名",
+        "放大倍数",
+        "Image Acquisition、Table 4",
+        "default optical magnification of 20×",
+        f"metadata.csv 全部 {len(df):,} 行 = {sorted(set(magnification)) if magnification is not None else '无该列'}",
+        OK if magnification is not None and bool((magnification == 20).all()) else TODO,
+        "metadata.csv 已增列 magnification，取值恒为 20，与稿件默认 20× 一致",
+    )
     for rel in ("metadata.csv", "datastatic/table3_from_metadata.py", "lesioncls", "lesionseg"):
         exists = (REPO / rel).exists()
         add("E 目录与文件命名", f"存在 {rel}", "P067, Code Availability", "仓库应包含", "存在" if exists else "缺失", OK if exists else BAD)

@@ -59,8 +59,8 @@ D 元数据字段名,表4 diagnosis,表4 T3,diagnosis,命中,diagnosis,一致,�
 D 元数据字段名,表4 mn_nmn,表4 T3,mn_nmn,命中,mn_nmn,一致,表4 字面字段名与 metadata.csv 一致
 D 元数据字段名,表4 target,表4 T3,target,命中,target,一致,表4 字面字段名与 metadata.csv 一致
 D 元数据字段名,表4 split,表4 T3,split,命中,split,一致,表4 字面字段名与 metadata.csv 一致
-D 元数据字段名,字段数,表4,10,命中,10,一致,
-D 元数据字段名,字段名字面值,表4,10 个 snake_case 字段名,不适用,"patient_id, lesion_id, image_name, sex, age, anatom_site_general, diagnosis, mn_nmn, target, split",一致,表4 已改为真实字段名
+D 元数据字段名,字段数,表4 现列 10 个字段,10（Table 4）,命中,metadata.csv 11 列,需补充,metadata.csv 新增 magnification 列，Table 4 需同步增加一行
+D 元数据字段名,字段名字面值,表4,10 个 snake_case 字段名（Table 4）,不适用,"patient_id, lesion_id, image_name, sex, age, anatom_site_general, diagnosis, mn_nmn, target, split, magnification",需补充,metadata.csv 现为 11 列，Table 4 尚未列出 magnification
 D 元数据字段名,缺失值,P068（standardized annotations）,无缺失,不适用,0 个缺失值,一致,
 D 元数据字段名,target 编码,表4 target 行,MN = 1（numeric encoding of mn_nmn）,命中,1 = MN、0 = non-MN（与 mn_nmn 完全一致）,一致,
 D 元数据字段名,sex 取值,表4 Sex,male / female,命中,"female, male",一致,
@@ -69,7 +69,7 @@ E 目录与文件命名,patient_id 格式,表4 Patient ID（未规定格式）,�
 E 目录与文件命名,lesion_id 格式,表4 Lesion ID（未规定格式）,仅说明为唯一编号,不适用,"ID + 4 位数字，2,765 个，全局唯一",一致,lesion_id 全局唯一且不跨患者，可在 Methods 说明
 E 目录与文件命名,image_name 格式,"表4 Image Name, P067",unique filename,命中,"5 位数字 + .jpeg，11,616 个全部唯一",一致,示例 02141.jpeg；纯数字命名，不含患者信息
 E 目录与文件命名,图像格式,P066,JPEG,命中,.jpeg 扩展名 100%,一致,仓库不含图像，仅能核对扩展名
-E 目录与文件命名,放大倍数,P032,default optical magnification of 20×,命中,仓库无放大倍数字段,需补充,R1 要求逐图给出放大倍数并说明是否写入 metadata；稿件仅给默认 20×，metadata.csv 仍无 magnification 列
+E 目录与文件命名,放大倍数,Image Acquisition、Table 4,default optical magnification of 20×,命中,"metadata.csv 全部 11,616 行 = [20]",一致,metadata.csv 已增列 magnification，取值恒为 20，与稿件默认 20× 一致
 E 目录与文件命名,存在 metadata.csv,"P067, Code Availability",仓库应包含,不适用,存在,一致,
 E 目录与文件命名,存在 datastatic/table3_from_metadata.py,"P067, Code Availability",仓库应包含,不适用,存在,一致,
 E 目录与文件命名,存在 lesioncls,"P067, Code Availability",仓库应包含,不适用,存在,一致,
