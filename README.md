@@ -10,13 +10,6 @@ from the data record cited in the Data Availability statement of the manuscript.
 | Path | Description |
 | --- | --- |
 | `metadata.csv` | Image-level metadata of the whole cohort (11,616 images) |
-| `datastatic/table3_from_metadata.py`, `Table3_from_metadata.csv` | Reproduce the cohort characteristics table (Table 3) |
-| `datastatic/table5_from_metadata.py`, `Table5_from_metadata.csv` / `.xlsx` | Reproduce the split distribution (Table 5) cell by cell |
-| `datastatic/verify_manuscript_numbers.py`, `manuscript_number_check.csv` / `.xlsx` | Reproduce every number quoted in the manuscript and flag mismatches |
-| `datastatic/build_new_zch_test_json.py` | Rebuild the test-split lists from the `split` column of `metadata.csv` |
-| `datastatic/consolidate_test_metrics.py` | Reduce the per-model metrics CSVs to the eight quantities of Table 6 |
-| `lesioncls/new_ZCH_test.json` | Test split, 360 patients / 419 lesions / 1,779 images, image paths prefixed with `ZCH-Data2/` |
-| `lesioncls/ZCH_test.json` | The same split with image paths relative to the image root; this is the list `test.py` reads |
 | `lesioncls/` | Lesion-level (MN vs. non-MN) classification code and checkpoints |
 | `lesioncls/results_new_splits_open_ZCH_test/` | Per-model test metrics and confusion matrices |
 | `lesionseg/` | Lesion segmentation code, trained models and utilities |
